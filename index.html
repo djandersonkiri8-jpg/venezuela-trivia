@@ -203,6 +203,18 @@ h1{font-size:clamp(34px,10vw,46px)}
 .reward-panel>p{font-size:12px;margin:8px 0 0;color:#e4eaff}
 @media(max-width:520px){.album-grid{gap:8px}.collect-card{min-height:162px;padding:8px 6px}.collect-art{height:78px;font-size:46px}.collect-card strong{font-size:14px}.large-card{max-width:210px;min-height:235px}.large-card .collect-art{height:135px;font-size:76px}.rarity-legend{gap:7px 10px;font-size:9px}}
 
+/* Sobres coleccionables */
+.pack-stage{margin:12px 0;padding:22px 16px;border:2px solid var(--yellow);border-radius:22px;background:radial-gradient(circle at 50% 20%,#3158c5,#10265f 75%);color:#fff;text-align:center;box-shadow:0 5px 0 #07163f}
+.pack-count{font-family:"Lilita One",sans-serif;color:var(--yellow);font-size:34px}
+.pack-art{width:150px;height:190px;margin:14px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:3px solid #ffd95e;border-radius:18px;background:linear-gradient(145deg,#ffdf72,#e79b16 45%,#9d4c12);color:#512c08;box-shadow:inset 0 0 0 5px rgba(255,255,255,.28),0 9px 0 #07163f;transform:rotate(-4deg)}
+.pack-art span{font-size:66px;filter:drop-shadow(0 4px 2px #8b4b13)}
+.pack-art strong{font-family:"Lilita One",sans-serif;font-size:20px;letter-spacing:1px}
+.pack-open{max-width:280px;margin:0 auto;text-align:center}
+.pack-open:disabled{opacity:.45;cursor:not-allowed}
+.pack-reveal{margin:14px 0;padding:14px;border:2px dashed var(--yellow);border-radius:18px;background:var(--card);text-align:center}
+.pack-reveal .reward-title{color:var(--blue)}
+@media(prefers-reduced-motion:no-preference){.pack-art{animation:packFloat 2.4s ease-in-out infinite}@keyframes packFloat{50%{transform:translateY(-7px) rotate(4deg)}}.pack-art.opening{animation:packBurst .55s ease-in forwards}@keyframes packBurst{50%{transform:scale(1.16) rotate(8deg);filter:brightness(1.5)}100%{transform:scale(.7) rotate(-12deg);opacity:.25}}}
+@media(max-width:520px){.pack-art{width:132px;height:170px}.pack-art span{font-size:58px}}
 /* Corrección de desplazamiento vertical en Android: el álbum debe usar el scroll nativo de la página */
 html{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-y:scroll!important;touch-action:pan-y}
 body{height:auto!important;min-height:100vh;min-height:100dvh;overflow-x:hidden!important;overflow-y:visible!important;overscroll-behavior-y:auto!important;-webkit-overflow-scrolling:touch}
@@ -222,7 +234,7 @@ main{height:auto!important;min-height:0!important;overflow:visible!important}
     <span class="chip" id="best"></span>
   </div>
   <div class="player-card"><div class="player-avatar" id="homeAvatar">😎</div><div class="player-info"><strong id="homeName">Jugador</strong><span id="homeLevel">Nivel 1 · Recién llegado</span><div class="xp-track"><i id="homeXp"></i></div></div><button class="mini-action" id="profileOpen">Perfil ↗</button><div class="player-metrics"><div><strong id="homePoints">0</strong><span>PUNTOS</span></div><div><strong id="homeCards">0/50</strong><span>CARTAS</span></div></div></div>
-  <div class="menu-grid"><button class="menu-tile" id="profileTile"><span>👤</span><strong>Mi perfil</strong></button><button class="menu-tile" id="statsOpen"><span>📊</span><strong>Estadísticas</strong></button><div class="menu-tile soon"><span>🏆</span><strong>Ranking</strong><small>Próximamente</small></div><button class="menu-tile" id="cardsOpen" type="button"><span>🃏</span><strong>Mis cartas</strong><small id="homeCardCount">0/50 coleccionadas</small></button><div class="menu-tile soon"><span>🎁</span><strong>Mis sobres</strong><small>Próximamente</small></div><div class="menu-tile soon"><span>⚔️</span><strong>Retar amigos</strong><small>Próximamente</small></div></div>
+  <div class="menu-grid"><button class="menu-tile" id="profileTile"><span>👤</span><strong>Mi perfil</strong></button><button class="menu-tile" id="statsOpen"><span>📊</span><strong>Estadísticas</strong></button><div class="menu-tile soon"><span>🏆</span><strong>Ranking</strong><small>Próximamente</small></div><button class="menu-tile" id="cardsOpen" type="button"><span>🃏</span><strong>Mis cartas</strong><small id="homeCardCount">0/50 coleccionadas</small></button><button class="menu-tile" id="packsOpen" type="button"><span>🎁</span><strong>Mis sobres</strong><small id="homePackCount">0 disponibles</small></button><div class="menu-tile soon"><span>⚔️</span><strong>Retar amigos</strong><small>Próximamente</small></div></div>
   <div class="home-footer-banner"><span class="footer-flag">🇻🇪</span><div><strong>¡De aquí somos!</strong><small>Una vuelta por nuestra cultura, a lo venezolano.</small></div><span class="footer-icons">🫓 🦜 🎶</span></div>
 </section>
 
@@ -263,6 +275,18 @@ main{height:auto!important;min-height:0!important;overflow:visible!important}
 <div class="rarity-legend"><span class="legend-common">● Común</span><span class="legend-rare">● Rara</span><span class="legend-epic">● Épica</span><span class="legend-legendary">● Legendaria</span></div>
 <div id="cardGrid" class="album-grid"></div><div id="cardDetail" class="card-detail hide"></div>
 </section>
+<section id="packs" class="hide">
+<div class="section-head"><button class="back-btn" id="packsBack">←</button><div><div class="eyebrow">SORPRESAS CRIOLLAS</div><h2>Mis sobres</h2></div></div>
+<div class="pack-stage">
+<div class="eyebrow" style="color:#e4eaff">TUS SOBRES DISPONIBLES</div>
+<div class="pack-count" id="packCount">0</div>
+<div class="pack-art" id="packArt"><span>🃏</span><strong>VENEZUELA</strong><small>EDICIÓN COLECCIONABLE</small></div>
+<p id="packMessage">Completa partidas para ganar sobres gratis y descubrir nuevas cartas.</p>
+</div>
+<button class="btn main pack-open" id="openPackBtn" type="button">🎁 Abrir un sobre</button>
+<div id="packReveal" class="pack-reveal hide" aria-live="polite"></div>
+<p class="sub" style="margin-top:16px;font-size:12px">Cada sobre contiene una carta nueva. Las probabilidades dependen de su rareza y no hay compras ni pagos.</p>
+</section>
 <section id="game" class="hide">
   <div class="top"><span id="prog"></span><span id="score"></span></div>
   <div class="bar"><i id="fill"></i></div>
@@ -301,6 +325,29 @@ function cardMarkup(card,locked,large){
  return '<div class="'+cls+'"><span class="collect-rarity">'+(locked?"POR DESCUBRIR":rarityName(card[3]).toUpperCase())+'</span><span class="collect-art">'+(locked?"❔":card[4])+'</span><strong>'+(locked?"Carta misteriosa":card[1])+'</strong><small>'+(locked?"Juega para desbloquear":card[2])+'</small></div>';
 }
 function openCards(){renderCards();show("cards")}
+function readPacks(){try{return Math.max(0,parseInt(localStorage.getItem("mvt-packs")||"0",10)||0)}catch(e){return 0}}
+function savePacks(n){try{localStorage.setItem("mvt-packs",String(Math.max(0,n)))}catch(e){}}
+function grantPack(){if(readCards().length>=CARDS.length)return false;savePacks(readPacks()+1);return true}
+function openPacks(){renderPacks();show("packs")}
+function renderPacks(){var n=readPacks();$("packCount").textContent=n;$("openPackBtn").disabled=n<1;$("packMessage").textContent=n? "¡Tienes "+n+" sobre"+(n===1?" listo":"s listos")+" para abrir!":"Completa una partida para conseguir tu próximo sobre gratis.";$("packReveal").classList.add("hide");$("packReveal").textContent="";$("packArt").classList.remove("opening")}
+function openOnePack(){
+ if(readPacks()<1)return;
+ var owned=readCards(),available=CARDS.filter(function(x){return owned.indexOf(x[0])===-1});
+ if(!available.length){$("packMessage").textContent="¡Ya completaste las 50 cartas!";return}
+ savePacks(readPacks()-1);
+ var roll=Math.random()*100,rarity=roll<60?"comun":roll<85?"rara":roll<97?"epica":"legendaria";
+ var pool=available.filter(function(x){return x[3]===rarity});if(!pool.length)pool=available;
+ var card=pool[Math.floor(Math.random()*pool.length)];owned.push(card[0]);
+ try{localStorage.setItem("mvt-cards",JSON.stringify(owned))}catch(e){}
+ $("packArt").classList.add("opening");
+ var reveal=$("packReveal");reveal.classList.remove("hide");
+ reveal.innerHTML='<div class="reward-title">✨ ¡Te salió una carta nueva!</div>'+cardMarkup(card,false,true)+'<p>'+card[5]+'</p>';
+ $("packMessage").textContent="¡Sobre abierto! Guarda tu nueva carta en el álbum.";
+ renderPacksKeepReveal();
+ renderHome();renderProfile();
+}
+function renderPacksKeepReveal(){var n=readPacks();$("packCount").textContent=n;$("openPackBtn").disabled=n<1;if(n<1)$("packMessage").textContent="¡Eso fue todo por ahora! Completa otra partida para ganar otro sobre."}
+
 function renderCards(){
  var owned=readCards(),grid=$("cardGrid");$("collectionCount").textContent=owned.length+"/50";$("collectionProgress").style.width=(owned.length/50*100)+"%";grid.textContent="";
  CARDS.forEach(function(card){var unlocked=owned.indexOf(card[0])!==-1,wrap=document.createElement("div");wrap.innerHTML=cardMarkup(card,!unlocked,false);var el=wrap.firstChild;if(unlocked){el.setAttribute("role","button");el.tabIndex=0;el.onclick=function(){showCardDetail(card[0])}}else{el.style.opacity=".6"}grid.appendChild(el)});
@@ -434,7 +481,7 @@ var REF=[
 var $=function(i){return document.getElementById(i)};
 var L=["A","B","C","D"],S={};
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
-function show(id){["home","profile","stats","cards","game","end"].forEach(function(s){var e=$(s);e.classList.toggle("hide",s!==id);e.classList.remove("screen-in")});if(id!=="game"){var n=$(id);void n.offsetWidth;n.classList.add("screen-in")}}
+function show(id){["home","profile","stats","cards","packs","game","end"].forEach(function(s){var e=$(s);e.classList.toggle("hide",s!==id);e.classList.remove("screen-in")});if(id!=="game"){var n=$(id);void n.offsetWidth;n.classList.add("screen-in")}}
 function getBest(m){try{return parseInt(localStorage.getItem("mvt-"+m))||0}catch(e){return 0}}
 function setBest(m,v){try{localStorage.setItem("mvt-"+m,v)}catch(e){}}
 var AVATARS=["😎","🦜","🫓","⚽","🎧","🐊","🦁","🐸","🔥","🧢","🌴","🚀"];
@@ -445,7 +492,7 @@ function saveProfileData(){var name=$("nickname").value.trim();if(!name){$("nick
 function renderProfile(){var p=readProfile(),st=readStats();$("pCards").textContent=readCards().length;$("profileMini").textContent=p?p.avatar+" "+p.name:"Crea tu apodo de jugador";$("avatarPreview").textContent=p?p.avatar:profileAvatar;$("profileHeading").textContent=p?p.name:"¡Arma tu perfil!";$("nickname").value=p?p.name:"";profileAvatar=p?p.avatar:"😎";Array.prototype.forEach.call($("avatarChoices").children,function(b){b.classList.toggle("selected",b.dataset.avatar===profileAvatar)});$("pPoints").textContent=st.points;$("pGames").textContent=st.games;$("pBest").textContent=getBest("all");var level=Math.floor(st.points/1000)+1;$("pLevel").textContent=level+(level===1?" · Recién llegado":level<5?" · Conocido del barrio":" · Leyenda del barrio")}
 function openProfile(){renderProfile();show("profile")}
 function readHistory(){try{return JSON.parse(localStorage.getItem("mvt-history")||"[]")}catch(e){return []}}
-function renderHome(){var p=readProfile(),st=readStats(),level=Math.floor(st.points/1000)+1;$("homeCards").textContent=readCards().length+"/50";$("homeCardCount").textContent=readCards().length+"/50 coleccionadas";$("homeAvatar").textContent=p?p.avatar:"😎";$("homeName").textContent=p?p.name:"Jugador";$("homeLevel").textContent="Nivel "+level+" · "+(level===1?"Recién llegado":level<5?"Conocido del barrio":"Leyenda del barrio");$("homePoints").textContent=st.points.toLocaleString("es-VE");$("homeXp").style.width=(st.points%1000/10)+"%"}
+function renderHome(){var p=readProfile(),st=readStats(),level=Math.floor(st.points/1000)+1;$("homeCards").textContent=readCards().length+"/50";$("homePackCount").textContent=readPacks()+" disponibles";$("homeCardCount").textContent=readCards().length+"/50 coleccionadas";$("homeAvatar").textContent=p?p.avatar:"😎";$("homeName").textContent=p?p.name:"Jugador";$("homeLevel").textContent="Nivel "+level+" · "+(level===1?"Recién llegado":level<5?"Conocido del barrio":"Leyenda del barrio");$("homePoints").textContent=st.points.toLocaleString("es-VE");$("homeXp").style.width=(st.points%1000/10)+"%"}
 function renderStats(){var st=readStats(),h=readHistory(),rate=st.games?Math.round(st.correct/(st.games*10)*100):0;$("stGames").textContent=st.games;$("stPoints").textContent=st.points.toLocaleString("es-VE");$("stCorrect").textContent=st.correct;$("stRate").textContent=rate+"%";$("stBest").textContent=getBest("all");var box=$("historyList");box.textContent="";if(!h.length){var p=document.createElement("p");p.className="sub";p.textContent="Todavía no hay partidas guardadas. ¡Vamos a inaugurar el historial!";box.appendChild(p);return}h.slice(0,8).forEach(function(x){var row=document.createElement("div");row.className="history-row";var a=document.createElement("span"),b=document.createElement("strong");a.textContent=x.date;b.textContent=x.score+" pts · "+x.correct+"/10";row.append(a,b);box.appendChild(row)})}
 function openStats(){renderStats();show("stats")}
 function home(){clearInterval(S.t);$("cardDetail").classList.add("hide");var a=getBest("all");$("best").textContent=a?"Tu mejor puntaje: "+a:"¡Tu primera partida te espera!";renderProfile();renderHome();show("home")}
@@ -476,7 +523,7 @@ function pick(btn,t){
 function finish(){
   var n=S.list.length,prev=getBest("all");if(S.score>prev)setBest("all",S.score);
   var st=readStats();st.games++;st.points+=S.score;st.correct+=S.ok;try{localStorage.setItem("mvt-stats",JSON.stringify(st));var hist=readHistory();hist.unshift({score:S.score,correct:S.ok,date:new Date().toLocaleDateString("es-VE")});localStorage.setItem("mvt-history",JSON.stringify(hist.slice(0,30)))}catch(e){}
-  var reward=awardCard();showCardReward(reward);
+  var gotPack=grantPack();var rewardBox=$("cardReward");rewardBox.classList.remove("hide");rewardBox.innerHTML=gotPack?"<div class=\"reward-title\">🎁 ¡Ganaste un sobre!</div><p>Ve a <strong>Mis sobres</strong> y ábrelo para descubrir una carta nueva.</p>":"<div class=\"reward-title\">🏆 ¡Colección completa!</div><p>Ya conseguiste las 50 cartas. ¡Eres una leyenda criolla!</p>";
   var fin=$("final"),c=0;fin.textContent="0/"+n;clearInterval(S.c);S.c=setInterval(function(){if(c>=S.ok){clearInterval(S.c);return}c++;fin.textContent=c+"/"+n},220);
   var r=S.ok/n,m=r===1?"¡Perfecto! Eres un verdadero venezolano de pura cepa.":r>=0.7?"¡Chévere! Conoces muy bien tu país.":r>=0.4?"Nada mal. Con otra partida lo mejoras.":"Toca repasar, pero tú puedes.";
   $("endmsg").textContent=m+" "+S.score+" puntos"+(S.score>prev?" (nuevo récord).":".");
@@ -488,6 +535,9 @@ $("profileTile").onclick=openProfile;
 $("statsOpen").onclick=openStats;
 $("cardsOpen").onclick=openCards;
 $("cardsBack").onclick=home;
+$("packsOpen").onclick=openPacks;
+$("packsBack").onclick=home;
+$("openPackBtn").onclick=openOnePack;
 $("statsBack").onclick=home;
 $("statsHome").onclick=home;
 $("statsPlay").onclick=start;
