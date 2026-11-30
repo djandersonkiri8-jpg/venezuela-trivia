@@ -67,6 +67,30 @@ h1{font-size:46px;text-align:center;line-height:1.05;margin:14px 0 6px}
 .pulse{animation:sp .35s ease}@keyframes sp{50%{transform:scale(1.25);color:var(--yellow)}}
 .big{animation:bigIn .6s cubic-bezier(.2,1.4,.4,1) both}@keyframes bigIn{from{transform:scale(.3);opacity:0}}
 }
+
+/* Ajustes para móviles y pantallas Android */
+html{width:100%;min-height:100%;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{width:100%;min-width:0;min-height:100vh;min-height:100dvh;overflow-x:hidden;overscroll-behavior-y:contain}
+main{width:100%;max-width:560px;padding:clamp(12px,3.8vw,22px) clamp(12px,4vw,20px) max(24px,env(safe-area-inset-bottom))}
+.flag{height:clamp(7px,1.5vw,10px)}
+.hero{padding:clamp(24px,7vw,34px) clamp(14px,5vw,24px) clamp(22px,6vw,30px);border-radius:clamp(20px,6vw,28px)}
+h1{font-size:clamp(34px,10vw,46px)}
+.hero h1{font-size:clamp(36px,10.5vw,50px)}
+.sub{font-size:clamp(14px,3.8vw,17px);line-height:1.45}
+.play{min-height:58px;font-size:clamp(25px,7vw,30px);touch-action:manipulation}
+.btn{min-height:54px;padding:14px clamp(13px,4vw,18px);font-size:clamp(15px,4vw,18px);line-height:1.3;overflow-wrap:anywhere;touch-action:manipulation}
+.btn small{font-size:13px}
+.q{padding:clamp(15px,4.5vw,22px);border-radius:18px}
+.q h2{font-size:clamp(20px,5.7vw,27px);line-height:1.25;overflow-wrap:anywhere}
+.opt{min-height:56px;gap:10px;text-align:left}
+.opt b{width:34px;height:34px}
+.top{gap:10px;font-size:clamp(13px,3.6vw,16px)}
+#score{text-align:right}
+.big{font-size:clamp(58px,17vw,76px)}
+@media(max-width:360px){body{font-size:15px}.fl{font-size:24px}.hero .sub{margin-bottom:20px}.chip{font-size:13px}.opt{gap:8px}.opt b{width:30px;height:30px}}
+@media(orientation:landscape) and (max-height:500px){main{max-width:760px;padding-top:12px}.hero{padding:16px 20px}.hero .sub{margin-bottom:12px}.tri{margin-bottom:8px}.fl{font-size:22px}.q{padding:14px}.q h2{font-size:21px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
 </style>
 </head>
 <body>
@@ -107,26 +131,108 @@ h1{font-size:46px;text-align:center;line-height:1.05;margin:14px 0 6px}
 
 <script>
 var TRIVIA=[
-["¿En qué año se declaró la independencia de Venezuela?","1811",["1810","1821","1830"]],
-["¿Cuál es la cascada más alta del mundo, ubicada en Venezuela?","Salto Ángel",["Cataratas del Niágara","Cataratas Victoria","Iguazú"]],
-["¿En qué ciudad nació Simón Bolívar?","Caracas",["Bogotá","Cumaná","Valencia"]],
-["¿Qué plato navideño se envuelve en hojas de plátano y se rellena de guiso?","La hallaca",["La cachapa","El pabellón","La empanada"]],
-["¿Qué lleva el pabellón criollo?","Carne mechada, caraotas, arroz y tajadas",["Pollo, yuca y ensalada","Pescado, arroz y papa","Cerdo, lentejas y pan"]],
-["¿Cuál es el ave nacional de Venezuela?","El turpial",["El cóndor","La guacamaya","El colibrí"]],
-["¿Cuántas estrellas tiene la bandera actual de Venezuela?","8",["7","9","10"]],
-["¿Cuál es el río más importante de Venezuela?","El Orinoco",["El Amazonas","El Magdalena","El Paraná"]],
-["¿En qué año fue la Batalla de Carabobo?","1821",["1811","1819","1830"]],
-["¿Cuál es el pico más alto de Venezuela?","Pico Bolívar",["Pico Humboldt","Pico Naiguatá","Roraima"]],
-["¿Cuál es el instrumento musical nacional de Venezuela?","El cuatro",["La guitarra","El arpa","Las maracas"]],
-["¿Cuál es el deporte más popular en Venezuela?","El béisbol",["El hockey","El rugby","El golf"]],
-["¿Qué lago, el más grande de Sudamérica, está en Venezuela?","Lago de Maracaibo",["Lago Titicaca","Lago de Valencia","Lago Gurí"]],
-["¿Cómo se llama la moneda de Venezuela?","Bolívar",["Peso","Sol","Colón"]],
-["¿Qué lleva por dentro un tequeño?","Queso blanco",["Carne molida","Jamón","Pollo"]],
-["¿Qué archipiélago venezolano es famoso por sus playas de aguas cristalinas?","Los Roques",["Galápagos","Los Cayos","Margarita Sur"]],
-["¿Cuál es el estado más grande de Venezuela?","Bolívar",["Zulia","Apure","Falcón"]],
-["¿Quién escribió la novela Doña Bárbara?","Rómulo Gallegos",["Andrés Eloy Blanco","Arturo Uslar Pietri","Miguel Otero Silva"]],
-["¿Cómo se llaman las montañas de cima plana de la Gran Sabana?","Tepuyes",["Mesetas","Cordilleras","Morros"]],
-["¿Cuál es la capital de Venezuela?","Caracas",["Maracaibo","Valencia","Barquisimeto"]]
+["¿Cuál es la capital de Venezuela?","Caracas",["Maracaibo","Valencia","Barquisimeto"],"Venezuela"],
+["¿En qué año se declaró la independencia de Venezuela?","1811",["1810","1821","1830"],"Venezuela"],
+["¿Cuál es la cascada más alta del mundo?","Salto Ángel",["Niágara","Victoria","Iguazú"],"Venezuela"],
+["¿En qué ciudad nació Simón Bolívar?","Caracas",["Bogotá","Cumaná","Valencia"],"Venezuela"],
+["¿Qué plato navideño venezolano se envuelve en hojas de plátano?","La hallaca",["La cachapa","El pabellón","La empanada"],"Venezuela"],
+["¿Qué lleva el pabellón criollo tradicional?","Carne mechada, caraotas, arroz y tajadas",["Pollo, yuca y ensalada","Pescado, arroz y papa","Cerdo, lentejas y pan"],"Venezuela"],
+["¿Cuál es el ave nacional de Venezuela?","El turpial",["El cóndor","La guacamaya","El colibrí"],"Venezuela"],
+["¿Cuántas estrellas tiene la bandera venezolana?","8",["7","9","10"],"Venezuela"],
+["¿Cuál es el gran río de Venezuela?","El Orinoco",["El Amazonas","El Magdalena","El Paraná"],"Venezuela"],
+["¿En qué año ocurrió la Batalla de Carabobo?","1821",["1811","1819","1830"],"Venezuela"],
+["¿Cuál es el pico más alto de Venezuela?","Pico Bolívar",["Pico Humboldt","Pico Naiguatá","Roraima"],"Venezuela"],
+["¿Qué instrumento es protagonista del joropo llanero?","El arpa llanera",["Acordeón","Marimba","Charango"],"Venezuela"],
+["¿Qué deporte tiene gran tradición popular en Venezuela?","El béisbol",["Hockey","Rugby","Cricket"],"Venezuela"],
+["¿Cómo se llama el gran lago del occidente venezolano?","Lago de Maracaibo",["Titicaca","Lago de Valencia","Nicaragua"],"Venezuela"],
+["¿Cómo se llama la moneda venezolana?","Bolívar",["Peso","Sol","Colón"],"Venezuela"],
+["¿Qué lleva tradicionalmente un tequeño?","Queso",["Chocolate","Atún","Plátano"],"Venezuela"],
+["¿Qué archipiélago venezolano es famoso por sus playas?","Los Roques",["Galápagos","Bahamas","San Blas"],"Venezuela"],
+["¿Cuál es el estado más extenso de Venezuela?","Bolívar",["Zulia","Apure","Falcón"],"Venezuela"],
+["¿Quién escribió Doña Bárbara?","Rómulo Gallegos",["Uslar Pietri","Andrés Eloy Blanco","Miguel Otero Silva"],"Venezuela"],
+["¿Cómo se llaman las montañas de cima plana de la Gran Sabana?","Tepuyes",["Dunas","Fiordos","Volcanes"],"Venezuela"],
+["¿En qué estado ocurre el famoso Relámpago del Catatumbo?","Zulia",["Mérida","Sucre","Lara"],"Venezuela"],
+["¿Qué ciudad es conocida como la Tierra del Sol Amada?","Maracaibo",["Mérida","Coro","Puerto La Cruz"],"Venezuela"],
+["¿Qué música tradicional identifica a los llanos venezolanos?","Joropo",["Gaita","Calipso","Merengue"],"Venezuela"],
+["¿Qué celebración popular se realiza en El Callao?","Carnaval de El Callao",["Feria de San Sebastián","Paradura del Niño","Diablos de Yare"],"Venezuela"],
+["¿Cuál es la capital de Venezuela?","Caracas",["Maracaibo","Valencia","Barquisimeto"],"Geografía"],
+["¿Cuál es el océano más grande?","Pacífico",["Atlántico","Índico","Ártico"],"Geografía"],
+["¿En qué continente está Egipto?","África",["Asia","Europa","Oceanía"],"Geografía"],
+["¿Cuál es la capital de Japón?","Tokio",["Kioto","Osaka","Seúl"],"Geografía"],
+["¿Qué país tiene forma de bota?","Italia",["Grecia","Portugal","Noruega"],"Geografía"],
+["¿En qué continente se encuentra Brasil?","América del Sur",["África","Europa","Asia"],"Geografía"],
+["¿Cuál es el desierto cálido más grande?","Sahara",["Gobi","Kalahari","Atacama"],"Geografía"],
+["¿Qué idioma se habla principalmente en Brasil?","Portugués",["Español","Francés","Italiano"],"Geografía"],
+["¿Cuál es la capital de Colombia?","Bogotá",["Medellín","Cali","Cartagena"],"Geografía"],
+["¿En qué país está la Torre Eiffel?","Francia",["Italia","Alemania","España"],"Geografía"],
+["¿Qué fruta es la base del guacamole?","Aguacate",["Mango","Papaya","Piña"],"Comida"],
+["¿Cuál es el ingrediente principal de una cachapa?","Maíz tierno",["Yuca","Trigo","Arroz"],"Comida"],
+["¿Con qué se suele preparar una reina pepiada?","Pollo y aguacate",["Carne y chorizo","Atún y aceitunas","Queso y chocolate"],"Comida"],
+["¿Cuál de estos alimentos se hace principalmente con yuca?","Casabe",["Pan de trigo","Tortilla de harina","Cuscús"],"Comida"],
+["¿Qué ingrediente se usa para preparar hummus?","Garbanzos",["Lentejas","Frijoles negros","Arroz"],"Comida"],
+["¿Qué alimento producen las abejas?","Miel",["Leche","Jarabe de arce","Aceite"],"Comida"],
+["¿Qué hace que la masa de pan fermente y crezca?","Levadura",["Sal","Vinagre","Pimienta"],"Comida"],
+["¿Qué plato suele llevar arroz y mariscos?","Paella",["Tacos","Ceviche","Ratatouille"],"Comida"],
+["¿Qué instrumento tiene teclas blancas y negras?","Piano",["Violín","Flauta","Tambor"],"Música"],
+["¿Cuántas cuerdas tiene normalmente una guitarra clásica?","6",["4","5","8"],"Música"],
+["¿Qué instrumento se toca con baquetas?","Batería",["Flauta","Arpa","Violín"],"Música"],
+["¿Qué género musical nació en Jamaica?","Reggae",["Tango","Flamenco","Samba"],"Música"],
+["¿Quién es conocido como el Rey del Pop?","Michael Jackson",["Elvis Presley","Freddie Mercury","Stevie Wonder"],"Música"],
+["¿Qué aparato amplifica la voz en un concierto?","Micrófono",["Proyector","Sintonizador","Termómetro"],"Música"],
+["¿Cómo se llama quien dirige una orquesta?","Director o directora",["Productor","Afinador","Coreógrafo"],"Música"],
+["¿En qué deporte se usa una raqueta y una pelota amarilla?","Tenis",["Baloncesto","Béisbol","Rugby"],"Deportes"],
+["¿Cuántos jugadores de fútbol por equipo están en cancha?","11",["9","10","12"],"Deportes"],
+["¿En qué deporte se hace un mate o dunk?","Baloncesto",["Voleibol","Tenis","Natación"],"Deportes"],
+["¿Qué país ganó el Mundial masculino de fútbol de 2022?","Argentina",["Francia","Brasil","Croacia"],"Deportes"],
+["¿Qué torneo de tenis se juega sobre césped en Londres?","Wimbledon",["Roland Garros","US Open","Copa Davis"],"Deportes"],
+["¿Qué se golpea con un bate en el béisbol?","Una pelota",["Un disco","Un volante","Una bola de boliche"],"Deportes"],
+["¿Cuántos anillos tiene el símbolo olímpico?","5",["4","6","7"],"Deportes"],
+["¿Qué planeta es conocido como el planeta rojo?","Marte",["Venus","Júpiter","Mercurio"],"Ciencia"],
+["¿Qué órgano bombea la sangre?","El corazón",["El pulmón","El estómago","El hígado"],"Ciencia"],
+["¿Cuántos lados tiene un hexágono?","6",["5","7","8"],"Ciencia"],
+["¿Qué gas necesitamos para respirar?","Oxígeno",["Helio","Hidrógeno","Metano"],"Ciencia"],
+["¿A qué temperatura hierve el agua al nivel del mar?","100 °C",["50 °C","80 °C","120 °C"],"Ciencia"],
+["¿Cuál es el satélite natural de la Tierra?","La Luna",["Marte","Europa","El Sol"],"Ciencia"],
+["¿Qué animal es un mamífero que puede volar?","Murciélago",["Pingüino","Gallina","Mariposa"],"Naturaleza"],
+["¿Cuál es el animal terrestre más grande?","Elefante africano",["Jirafa","Rinoceronte","Hipopótamo"],"Naturaleza"],
+["¿Qué animal puede cambiar de color para camuflarse?","Camaleón",["Caballo","Delfín","Canguro"],"Naturaleza"],
+["¿Cómo se llama el proceso por el que las plantas producen alimento con luz?","Fotosíntesis",["Evaporación","Digestión","Fermentación"],"Naturaleza"],
+["¿Qué mamífero marino es famoso por sus saltos?","Delfín",["Tiburón","Atún","Pulpo"],"Naturaleza"],
+["¿Cuál de estos animales es marsupial?","Canguro",["León","Oso polar","Lobo"],"Naturaleza"],
+["¿Qué personaje vive en una piña debajo del mar?","Bob Esponja",["Patricio","Calamardo","Popeye"],"Entretenimiento"],
+["¿Cómo se llama el mago protagonista de una famosa saga?","Harry Potter",["Percy Jackson","Frodo Bolsón","Peter Pan"],"Entretenimiento"],
+["¿Qué superhéroe es conocido como el Hombre Araña?","Spider-Man",["Batman","Superman","Iron Man"],"Entretenimiento"],
+["¿En qué saga aparece Darth Vader?","Star Wars",["Toy Story","Jurassic Park","Shrek"],"Entretenimiento"],
+["¿Cómo se llama el vaquero de Toy Story?","Woody",["Buzz Lightyear","Rex","Andy"],"Entretenimiento"],
+["¿Qué familia amarilla vive en Springfield?","Los Simpson",["Los Picapiedra","Los Griffin","Los Supersónicos"],"Entretenimiento"],
+["¿Qué personaje de Nintendo lleva gorra roja y es fontanero?","Mario",["Sonic","Link","Kirby"],"Entretenimiento"],
+["¿Qué red social se hizo famosa por videos cortos verticales?","TikTok",["LinkedIn","Wikipedia","Dropbox"],"Entretenimiento"],
+["¿Qué aparato conserva los alimentos fríos?","Nevera",["Horno","Tostadora","Plancha"],"Vida cotidiana"],
+["¿Qué usamos para saber la hora?","Reloj",["Brújula","Regla","Balanza"],"Vida cotidiana"],
+["¿Qué objeto sirve para protegerse de la lluvia?","Paraguas",["Ventilador","Abanico","Linterna"],"Vida cotidiana"],
+["¿Qué significa la luz roja de un semáforo?","Detenerse",["Acelerar","Girar siempre","Estacionar"],"Vida cotidiana"],
+["¿Qué palabra usamos para saludar al comenzar el día?","Buenos días",["Buenas noches","Hasta luego","De nada"],"Vida cotidiana"],
+["¿Qué se usa para identificar un manojo de llaves?","Llavero",["Cartera","Peine","Cinturón"],"Vida cotidiana"],
+["Si pagas algo de 10 con un billete de 20, ¿cuánto te devuelven?","10",["5","15","20"],"Lógica"],
+["¿Qué número sigue: 2, 4, 6, 8...?","10",["9","11","12"],"Lógica"],
+["Si tienes tres manzanas y regalas una, ¿cuántas quedan?","2",["1","3","4"],"Lógica"],
+["¿Qué pesa más: un kilo de plumas o uno de hierro?","Pesan lo mismo",["El hierro","Las plumas","Depende del color"],"Lógica"],
+["Un tren eléctrico va al norte. ¿Hacia dónde va el humo?","No produce humo",["Norte","Sur","Oeste"],"Lógica"],
+["¿Cuántos meses tienen al menos 28 días?","12",["1","2","6"],"Lógica"],
+["Si hoy es lunes, ¿qué día será dentro de dos días?","Miércoles",["Martes","Jueves","Viernes"],"Lógica"],
+["¿Qué sube pero nunca baja?","La edad",["La lluvia","Un ascensor","Un globo"],"Lógica"],
+["¿Qué tiene ciudades, ríos y montañas, pero no casas ni agua real?","Un mapa",["Un libro","Un espejo","Una fotografía"],"Lógica"],
+["¿Qué se rompe cuando dices su nombre?","El silencio",["Un vaso","Un lápiz","Una promesa"],"Lógica"],
+["¿Qué significa decir que algo está 'fino' en Venezuela?","Que está muy bien",["Que está dañado","Que está lejos","Que está frío"],"Expresiones"],
+["¿Qué expresa normalmente '¡Qué molleja!' en el habla zuliana?","Asombro o énfasis",["Una despedida","Una orden de silencio","Una medida de tiempo"],"Expresiones"],
+["¿Qué quiere decir 'chévere'?","Bueno o agradable",["Difícil","Aburrido","Peligroso"],"Expresiones"],
+["Si alguien te dice 'pana', se refiere a…","Un amigo",["Un profesor","Un desconocido","Un jefe"],"Expresiones"],
+["¿Qué significa 'echar los perros' en el habla coloquial venezolana?","Coquetear",["Discutir por comida","Pasear mascotas","Irse temprano"],"Expresiones"],
+["¿Qué suele significar 'guayoyo' en Venezuela?","Café claro",["Jugo de naranja","Agua de coco","Chocolate espeso"],"Expresiones"],
+["¿Qué significa 'estar pelando' en una expresión coloquial venezolana?","No tener dinero",["Tener frío","Estar cocinando","Estar de vacaciones"],"Expresiones"],
+["¿Qué significa 'ladilla' en el habla coloquial venezolana?","Algo o alguien fastidioso",["Una fiesta","Una comida típica","Un cumplido"],"Expresiones"],
+["¿Qué es una 'rumba' en el habla cotidiana?","Una fiesta",["Una tarea","Una competencia","Una receta"],"Expresiones"],
+["¿Qué puede significar 'ahorita' según el contexto?","Dentro de poco o hace un momento",["Exactamente en 24 horas","Nunca","Solo al amanecer"],"Expresiones"]
 ];
 var REF=[
 ["Camarón que se duerme, se lo lleva la…","corriente",["marea","ola","pesca"]],
@@ -150,7 +256,7 @@ function ask(){
   var q=S.list[S.i];S.locked=false;S.left=20;
   $("prog").textContent="Pregunta "+(S.i+1)+" de "+S.list.length;
   $("score").textContent=S.score+" puntos";
-  $("tag").textContent=q[3]==="q"?"Elige la respuesta correcta":"Completa el refrán";
+  $("tag").textContent=q[4]==="q"?"CATEGORÍA · "+q[3].toUpperCase():"REFRÁN · COMPLETA LA FRASE";
   $("qtext").textContent=q[0];$("fb").textContent="";$("fb").classList.remove("show");$("next").classList.add("hide");var qc=document.querySelector(".q");qc.classList.remove("in");void qc.offsetWidth;qc.classList.add("in");
   var box=$("opts");box.textContent="";
   shuffle([q[1]].concat(q[2])).forEach(function(t,k){
