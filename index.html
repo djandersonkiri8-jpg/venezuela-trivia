@@ -345,7 +345,7 @@ function openOnePack(){
  $("packArt").classList.add("opening");
  var reveal=$("packReveal");reveal.classList.remove("hide");
  var copies=cardCopies(card[0]);reveal.innerHTML='<div class="reward-title">✨ ¡Carta conseguida!</div>'+cardMarkup(card,false,true)+'<p>'+card[5]+'</p><p>'+(copies>1?"Tienes "+copies+" copias. ¡Una te puede servir para intercambiar!":"Primera copia de esta carta en tu álbum.")+'</p>';
- $("packMessage").textContent="¡Sobre abierto! Guarda tu nueva carta en el álbum.";
+ $("packMessage").textContent="¡Sobre abierto! Guarda tu carta en el álbum; si se repite, tendrás otra copia para intercambiar.";
  renderPacksKeepReveal();
  renderHome();renderProfile();
 }
@@ -528,7 +528,7 @@ function resumeGame(){if(!S.paused)return;S.paused=false;$("pauseLayer").classLi
 function finish(){
   var n=S.list.length,prev=getBest("all");if(S.score>prev)setBest("all",S.score);
   var st=readStats();st.games++;st.points+=S.score;st.correct+=S.ok;st.totalQuestions=(st.totalQuestions||0)+n;try{localStorage.setItem("mvt-stats",JSON.stringify(st));var hist=readHistory();hist.unshift({score:S.score,correct:S.ok,total:n,date:new Date().toLocaleDateString("es-VE")});localStorage.setItem("mvt-history",JSON.stringify(hist.slice(0,30)))}catch(e){}
-  var gotPack=grantPack();var rewardBox=$("cardReward");rewardBox.classList.remove("hide");rewardBox.innerHTML=gotPack?"<div class=\"reward-title\">🎁 ¡Ganaste un sobre!</div><p>Ve a <strong>Mis sobres</strong> y ábrelo para descubrir una carta nueva.</p>":"<div class=\"reward-title\">🏆 ¡Colección completa!</div><p>Ya conseguiste las 50 cartas. ¡Eres una leyenda criolla!</p>";
+  var gotPack=grantPack();var rewardBox=$("cardReward");rewardBox.classList.remove("hide");rewardBox.innerHTML=gotPack?"<div class=\"reward-title\">🎁 ¡Ganaste un sobre!</div><p>Ve a <strong>Mis sobres</strong> y ábrelo para conseguir una carta; puede salir repetida.</p>":"<div class=\"reward-title\">🏆 ¡Colección completa!</div><p>Ya conseguiste las 50 cartas. ¡Eres una leyenda criolla!</p>";
   var fin=$("final"),c=0;fin.textContent="0/"+n;clearInterval(S.c);S.c=setInterval(function(){if(c>=S.ok){clearInterval(S.c);return}c++;fin.textContent=c+"/"+n},220);
   var r=S.ok/n,m=r===1?"¡Perfecto! Eres un verdadero venezolano de pura cepa.":r>=0.7?"¡Chévere! Conoces muy bien tu país.":r>=0.4?"Nada mal. Con otra partida lo mejoras.":"Toca repasar, pero tú puedes.";
   $("endmsg").textContent=m+" "+S.score+" puntos"+(S.score>prev?" (nuevo récord).":".");
