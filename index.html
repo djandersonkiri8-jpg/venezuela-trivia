@@ -205,6 +205,14 @@ h1{font-size:clamp(34px,10vw,46px)}
 
 /* Pausa de partida */
 .game-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}.pause-btn{border:0;border-radius:12px;padding:9px 13px;background:var(--blue);color:#fff;font:inherit;font-size:13px;font-weight:900}.pause-layer{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:rgba(4,12,35,.82);backdrop-filter:blur(6px)}.pause-panel{width:min(100%,360px);padding:24px 18px;border:2px solid var(--yellow);border-radius:22px;background:var(--card);color:var(--ink);text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.25)}.pause-panel .pause-emoji{font-size:48px}.pause-panel h2{font-family:'Lilita One',sans-serif;font-size:29px;margin:8px 0}.pause-panel p{font-size:13px;color:var(--soft);line-height:1.45;margin:0 0 16px}.pause-panel .btn{width:100%;margin-top:9px}
+/* Recompensa sorpresa */
+.surprise-layer{position:fixed;inset:0;z-index:1100;display:grid;place-items:center;padding:20px;background:rgba(3,10,31,.88);backdrop-filter:blur(7px)}
+.surprise-panel{width:min(100%,370px);padding:24px 20px;border:2px solid var(--yellow);border-radius:24px;background:linear-gradient(155deg,#2349ac,#0c2058);color:#fff;text-align:center;box-shadow:0 10px 0 #061438}
+.surprise-panel h2{font-family:"Lilita One",sans-serif;font-size:30px;color:var(--yellow);margin:8px 0}.surprise-panel p{font-size:14px;line-height:1.45;color:#e4eaff}
+.surprise-pack{width:132px;height:158px;margin:16px auto;display:grid;place-content:center;gap:7px;border:3px solid #ffe27b;border-radius:19px;background:linear-gradient(145deg,#ffe889,#eaa11b 55%,#a94d13);color:#582d05;box-shadow:inset 0 0 0 5px #ffffff55,0 8px 0 #061438;transform:rotate(-5deg)}
+.surprise-pack span{font-size:58px}.surprise-pack strong{font-family:"Lilita One",sans-serif;font-size:17px}.surprise-panel .btn{width:100%;margin-top:8px}
+@media(prefers-reduced-motion:no-preference){.surprise-pack{animation:surprisePop .7s cubic-bezier(.2,1.5,.4,1) both,surpriseFloat 2s .7s ease-in-out infinite}@keyframes surprisePop{from{opacity:0;transform:scale(.25) rotate(-25deg)}to{opacity:1;transform:scale(1) rotate(-5deg)}}@keyframes surpriseFloat{50%{transform:translateY(-8px) rotate(5deg)}}}
+.pack-art.opening{animation:packBurst .65s ease-in forwards}@keyframes packBurst{45%{transform:scale(1.18) rotate(8deg);filter:brightness(1.6)}100%{transform:scale(.65) rotate(-15deg);opacity:.15}}
 /* Sobres coleccionables */
 .pack-stage{margin:12px 0;padding:22px 16px;border:2px solid var(--yellow);border-radius:22px;background:radial-gradient(circle at 50% 20%,#3158c5,#10265f 75%);color:#fff;text-align:center;box-shadow:0 5px 0 #07163f}
 .pack-count{font-family:"Lilita One",sans-serif;color:var(--yellow);font-size:34px}
@@ -298,7 +306,8 @@ main{height:auto!important;min-height:0!important;overflow:visible!important}
   <button class="btn main hide" id="next">Siguiente</button>
 </section>
 <div id="pauseLayer" class="pause-layer hide" role="dialog" aria-modal="true" aria-labelledby="pauseTitle"><div class="pause-panel"><div class="pause-emoji">⏸️</div><h2 id="pauseTitle">Partida en pausa</h2><p>Descansa un momento. Tu pregunta y el tiempo quedan detenidos.</p><button class="btn main" id="resumeBtn" type="button">▶ Continuar partida</button><button class="btn" id="exitGameBtn" type="button">⌂ Ir al inicio</button></div></div>
-<section id="end" class="hide>
+<div id="surpriseLayer" class="surprise-layer hide" role="dialog" aria-modal="true" aria-labelledby="surpriseTitle"><div class="surprise-panel"><div class="eyebrow" style="color:#dbe5ff">UNA SORPRESA PARA TI</div><div class="surprise-pack"><span>🎁</span><strong>MI VENEZUELA</strong></div><h2 id="surpriseTitle">¡Te llegó un sobre!</h2><p>Tu constancia tuvo premio. Hay una carta esperando por ti; puede ser nueva o repetida.</p><button class="btn main" id="surpriseOpenBtn" type="button">✨ Ver mi sobre</button><button class="btn" id="surpriseLaterBtn" type="button">Después</button></div></div>
+<section id="end" class="hide">
   <h2 style="text-align:center;font-size:30px;margin-top:20px">Resultado</h2>
   <div class="big" id="final"></div>
   <p class="msg" id="endmsg"></p>
@@ -332,8 +341,16 @@ function openCards(){renderCards();show("cards")}
 function readPacks(){try{return Math.max(0,parseInt(localStorage.getItem("mvt-packs")||"0",10)||0)}catch(e){return 0}}
 function savePacks(n){try{localStorage.setItem("mvt-packs",String(Math.max(0,n)))}catch(e){}}
 function grantPack(){savePacks(readPacks()+1);return true}
+function maybeAwardSurprise(activeSeconds,won){
+ var p={games:0,wins:0,seconds:0};try{p=JSON.parse(localStorage.getItem("mvt-drop-progress")||'{"games":0,"wins":0,"seconds":0}')||p}catch(e){}
+ p.games=(p.games||0)+1;p.wins=(p.wins||0)+(won?1:0);p.seconds=(p.seconds||0)+Math.max(0,activeSeconds||0);
+ var due=Math.random()<0.12||p.games>=5||p.wins>=3||p.seconds>=1500;
+ if(due){grantPack();p={games:0,wins:0,seconds:0}}
+ try{localStorage.setItem("mvt-drop-progress",JSON.stringify(p))}catch(e){}
+ return due;
+}
 function openPacks(){renderPacks();show("packs")}
-function renderPacks(){var n=readPacks();$("packCount").textContent=n;$("openPackBtn").disabled=n<1;$("packMessage").textContent=n? "¡Tienes "+n+" sobre"+(n===1?" listo":"s listos")+" para abrir!":"Completa una partida para conseguir tu próximo sobre gratis.";$("packReveal").classList.add("hide");$("packReveal").textContent="";$("packArt").classList.remove("opening")}
+function renderPacks(){var n=readPacks();$("packCount").textContent=n;$("openPackBtn").disabled=n<1;$("packMessage").textContent=n? "¡Tienes "+n+" sobre"+(n===1?" listo":"s listos")+" para abrir!":"Sigue jugando. Las recompensas aparecen de forma sorpresa.";$("packReveal").classList.add("hide");$("packReveal").textContent="";$("packArt").classList.remove("opening")}
 function openOnePack(){
  if(readPacks()<1)return;
  var owned=readCards(),available=CARDS;
@@ -342,12 +359,14 @@ function openOnePack(){
  var pool=available.filter(function(x){return x[3]===rarity});if(!pool.length)pool=available;
  var card=pool[Math.floor(Math.random()*pool.length)];owned.push(card[0]);
  try{localStorage.setItem("mvt-cards",JSON.stringify(owned))}catch(e){}
- $("packArt").classList.add("opening");
- var reveal=$("packReveal");reveal.classList.remove("hide");
- var copies=cardCopies(card[0]);reveal.innerHTML='<div class="reward-title">✨ ¡Carta conseguida!</div>'+cardMarkup(card,false,true)+'<p>'+card[5]+'</p><p>'+(copies>1?"Tienes "+copies+" copias. ¡Una te puede servir para intercambiar!":"Primera copia de esta carta en tu álbum.")+'</p>';
- $("packMessage").textContent="¡Sobre abierto! Guarda tu carta en el álbum; si se repite, tendrás otra copia para intercambiar.";
- renderPacksKeepReveal();
- renderHome();renderProfile();
+ $("openPackBtn").disabled=true;$("packArt").classList.remove("opening");void $("packArt").offsetWidth;$("packArt").classList.add("opening");
+ $("packMessage").textContent="¡El sobre se está abriendo…!";
+ setTimeout(function(){
+  var reveal=$("packReveal");reveal.classList.remove("hide");
+  var copies=cardCopies(card[0]);reveal.innerHTML='<div class="reward-title">✨ ¡Carta conseguida!</div>'+cardMarkup(card,false,true)+'<p>'+card[5]+'</p><p>'+(copies>1?"Tienes "+copies+" copias. ¡Una te puede servir para intercambiar!":"Primera copia de esta carta en tu álbum.")+'</p>';
+  $("packMessage").textContent="¡Sorpresa revelada! Esta carta ya está en tu álbum.";
+  renderPacksKeepReveal();renderHome();renderProfile();renderCards();
+ },650);
 }
 function renderPacksKeepReveal(){var n=readPacks();$("packCount").textContent=n;$("openPackBtn").disabled=n<1;if(n<1)$("packMessage").textContent="¡Eso fue todo por ahora! Completa otra partida para ganar otro sobre."}
 
@@ -498,8 +517,8 @@ function readHistory(){try{return JSON.parse(localStorage.getItem("mvt-history")
 function renderHome(){var p=readProfile(),st=readStats(),level=Math.floor(st.points/1000)+1;$("homeCards").textContent=uniqueCardCount()+"/50";$("homePackCount").textContent=readPacks()+" disponibles";$("homeCardCount").textContent=uniqueCardCount()+"/50 distintas · "+readCards().length+" copias";$("homeAvatar").textContent=p?p.avatar:"😎";$("homeName").textContent=p?p.name:"Jugador";$("homeLevel").textContent="Nivel "+level+" · "+(level===1?"Recién llegado":level<5?"Conocido del barrio":"Leyenda del barrio");$("homePoints").textContent=st.points.toLocaleString("es-VE");$("homeXp").style.width=(st.points%1000/10)+"%"}
 function renderStats(){var st=readStats(),h=readHistory(),rate=st.games?Math.round(st.correct/((st.totalQuestions||st.games*10))*100):0;$("stGames").textContent=st.games;$("stPoints").textContent=st.points.toLocaleString("es-VE");$("stCorrect").textContent=st.correct;$("stRate").textContent=rate+"%";$("stBest").textContent=getBest("all");var box=$("historyList");box.textContent="";if(!h.length){var p=document.createElement("p");p.className="sub";p.textContent="Todavía no hay partidas guardadas. ¡Vamos a inaugurar el historial!";box.appendChild(p);return}h.slice(0,8).forEach(function(x){var row=document.createElement("div");row.className="history-row";var a=document.createElement("span"),b=document.createElement("strong");a.textContent=x.date;b.textContent=x.score+" pts · "+x.correct+"/"+(x.total||10);row.append(a,b);box.appendChild(row)})}
 function openStats(){renderStats();show("stats")}
-function home(){clearInterval(S.t);if($("pauseLayer"))$("pauseLayer").classList.add("hide");$("cardDetail").classList.add("hide");var a=getBest("all");$("best").textContent=a?"Tu mejor puntaje: "+a:"¡Tu primera partida te espera!";renderProfile();renderHome();show("home")}
-function start(){var t=shuffle(TRIVIA).slice(0,18).map(function(x){return x.concat("q")}),r=shuffle(REF).slice(0,2).map(function(x){return x.concat("r")});S={list:shuffle(t.concat(r)),i:0,score:0,ok:0,locked:false,paused:false};show("game");ask()}
+function home(){clearInterval(S.t);if($("pauseLayer"))$("pauseLayer").classList.add("hide");if($("surpriseLayer"))$("surpriseLayer").classList.add("hide");$("cardDetail").classList.add("hide");var a=getBest("all");$("best").textContent=a?"Tu mejor puntaje: "+a:"¡Tu primera partida te espera!";renderProfile();renderHome();show("home")}
+function start(){var t=shuffle(TRIVIA).slice(0,18).map(function(x){return x.concat("q")}),r=shuffle(REF).slice(0,2).map(function(x){return x.concat("r")});S={list:shuffle(t.concat(r)),i:0,score:0,ok:0,locked:false,paused:false,startedAt:Date.now(),pausedMs:0};show("game");ask()}
 function ask(){
   var q=S.list[S.i];S.locked=false;S.left=20;
   $("prog").textContent="Pregunta "+(S.i+1)+" de "+S.list.length;
@@ -523,16 +542,16 @@ function pick(btn,t){
   $("score").textContent=S.score+" puntos";
   $("next").textContent=S.i+1<S.list.length?"Siguiente":"Ver resultado";$("next").classList.remove("hide");$("next").classList.remove("in");void $("next").offsetWidth;$("next").classList.add("in");$("fb").classList.add("show");var sc=$("score");sc.classList.remove("pulse");void sc.offsetWidth;if(right)sc.classList.add("pulse");
 }
-function pauseGame(){if(S.paused)return;S.paused=true;S.pauseLeft=S.left;clearInterval(S.t);$("pauseLayer").classList.remove("hide");$("resumeBtn").focus()}
-function resumeGame(){if(!S.paused)return;S.paused=false;$("pauseLayer").classList.add("hide");if(!S.locked){S.left=S.pauseLeft;$("fill").style.width=Math.max(0,S.left/20*100)+"%";S.t=setInterval(function(){S.left-=0.1;$("fill").style.width=Math.max(0,S.left/20*100)+"%";if(S.left<=0)pick(null,null)},100)}}
+function pauseGame(){if(S.paused)return;S.paused=true;S.pauseLeft=S.left;S.pauseStartedAt=Date.now();clearInterval(S.t);$("pauseLayer").classList.remove("hide");$("resumeBtn").focus()}
+function resumeGame(){if(!S.paused)return;S.pausedMs+=(Date.now()-(S.pauseStartedAt||Date.now()));S.paused=false;$("pauseLayer").classList.add("hide");if(!S.locked){S.left=S.pauseLeft;$("fill").style.width=Math.max(0,S.left/20*100)+"%";S.t=setInterval(function(){S.left-=0.1;$("fill").style.width=Math.max(0,S.left/20*100)+"%";if(S.left<=0)pick(null,null)},100)}}
 function finish(){
   var n=S.list.length,prev=getBest("all");if(S.score>prev)setBest("all",S.score);
   var st=readStats();st.games++;st.points+=S.score;st.correct+=S.ok;st.totalQuestions=(st.totalQuestions||0)+n;try{localStorage.setItem("mvt-stats",JSON.stringify(st));var hist=readHistory();hist.unshift({score:S.score,correct:S.ok,total:n,date:new Date().toLocaleDateString("es-VE")});localStorage.setItem("mvt-history",JSON.stringify(hist.slice(0,30)))}catch(e){}
-  var gotPack=grantPack();var rewardBox=$("cardReward");rewardBox.classList.remove("hide");rewardBox.innerHTML=gotPack?"<div class=\"reward-title\">🎁 ¡Ganaste un sobre!</div><p>Ve a <strong>Mis sobres</strong> y ábrelo para conseguir una carta; puede salir repetida.</p>":"<div class=\"reward-title\">🏆 ¡Colección completa!</div><p>Ya conseguiste las 50 cartas. ¡Eres una leyenda criolla!</p>";
+  var activeSeconds=Math.round((Date.now()-S.startedAt-(S.pausedMs||0))/1000),won=S.ok/S.list.length>=0.7,gotPack=maybeAwardSurprise(activeSeconds,won);var rewardBox=$("cardReward");rewardBox.classList.add("hide");rewardBox.textContent="";
   var fin=$("final"),c=0;fin.textContent="0/"+n;clearInterval(S.c);S.c=setInterval(function(){if(c>=S.ok){clearInterval(S.c);return}c++;fin.textContent=c+"/"+n},220);
   var r=S.ok/n,m=r===1?"¡Perfecto! Eres un verdadero venezolano de pura cepa.":r>=0.7?"¡Chévere! Conoces muy bien tu país.":r>=0.4?"Nada mal. Con otra partida lo mejoras.":"Toca repasar, pero tú puedes.";
   $("endmsg").textContent=m+" "+S.score+" puntos"+(S.score>prev?" (nuevo récord).":".");
-  show("end");
+  show("end");if(gotPack){$("surpriseLayer").classList.remove("hide");$("surpriseOpenBtn").focus()}
 }
 $("play").onclick=start;
 $("pauseBtn").onclick=pauseGame;
@@ -546,6 +565,8 @@ $("cardsBack").onclick=home;
 $("packsOpen").onclick=openPacks;
 $("packsBack").onclick=home;
 $("openPackBtn").onclick=openOnePack;
+$("surpriseOpenBtn").onclick=function(){$("surpriseLayer").classList.add("hide");openPacks()};
+$("surpriseLaterBtn").onclick=function(){$("surpriseLayer").classList.add("hide")};
 $("statsBack").onclick=home;
 $("statsHome").onclick=home;
 $("statsPlay").onclick=start;
