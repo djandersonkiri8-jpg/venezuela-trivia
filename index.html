@@ -94,26 +94,23 @@ h1{font-size:clamp(34px,10vw,46px)}
 @media(orientation:landscape) and (max-height:500px){main{max-width:760px;padding-top:12px}.hero{padding:16px 20px}.hero .sub{margin-bottom:12px}.tri{margin-bottom:8px}.fl{font-size:22px}.q{padding:14px}.q h2{font-size:21px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 
+/* Interfaz principal y panel de progreso */
+.dash-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 2px 18px}.dash-head h1{font-size:clamp(25px,7vw,34px);text-align:left;margin:3px 0;color:var(--ink)}.eyebrow{font-size:10px;letter-spacing:1.5px;font-weight:900;color:var(--soft)}.live-pill{background:var(--yellow);color:#12337f;border-radius:99px;padding:7px 11px;font-size:11px;font-weight:900;white-space:nowrap}
+.hero{background:radial-gradient(circle at 50% 0,#3158c5 0,#1d3c96 45%,#10265f 100%);padding-top:25px}.hero h1{font-size:clamp(34px,9vw,43px);line-height:1.08}
+.player-card{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px;margin:18px 0}.player-avatar{width:50px;height:50px;border-radius:15px;background:var(--bg);display:grid;place-items:center;font-size:29px}.player-info{min-width:0;display:flex;flex-direction:column;gap:3px}.player-info strong{font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.player-info span{font-size:12px;color:var(--soft)}.xp-track{height:6px;background:var(--line);border-radius:8px;overflow:hidden;margin-top:4px}.xp-track i{display:block;height:100%;background:var(--yellow);width:0}.mini-action{border:0;background:var(--blue);color:#fff;border-radius:10px;padding:9px 11px;font:inherit;font-size:12px;font-weight:900}.player-metrics{grid-column:1/-1;border-top:1px solid var(--line);padding-top:10px;display:grid;grid-template-columns:1fr 1fr;text-align:center}.player-metrics div{display:flex;flex-direction:column;gap:1px}.player-metrics strong{font-size:21px}.player-metrics span{font-size:10px;letter-spacing:1px;color:var(--soft)}
+.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.menu-tile{min-height:104px;border:2px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font:inherit;cursor:pointer}.menu-tile>span{font-size:27px}.menu-tile strong{font-size:14px}.menu-tile small{font-size:10px;color:var(--soft)}.menu-tile:active{transform:scale(.98)}.menu-tile.soon{opacity:.62;cursor:default}
+.section-head{display:flex;align-items:center;gap:12px;margin:14px 0 18px}.section-head h2{font-size:30px}.back-btn{width:42px;height:42px;border:0;border-radius:13px;background:var(--blue);color:#fff;font-size:23px}.stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}.stat-card{background:var(--card);border:2px solid var(--line);border-radius:17px;padding:16px;display:flex;flex-direction:column;gap:4px}.stat-card strong{font-family:"Lilita One",sans-serif;font-size:32px;color:var(--blue)}.stat-card span{font-size:10px;letter-spacing:1px;color:var(--soft)}.history-list{display:flex;flex-direction:column;gap:9px}.history-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.history-row span{color:var(--soft)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .stat-card strong{color:var(--yellow)}}
 </style>
 </head>
 <body>
 <div class="flag"></div>
 <main>
 <section id="home">
-  <div class="hero">
-    <span class="fl" style="top:14px;left:14px" aria-hidden="true">🫓</span>
-    <span class="fl" style="top:20px;right:16px;animation-delay:-1s" aria-hidden="true">🦜</span>
-    <span class="fl" style="bottom:96px;left:12px;animation-delay:-2s" aria-hidden="true">🌴</span>
-    <span class="fl" style="bottom:96px;right:14px;animation-delay:-.5s" aria-hidden="true">🎶</span>
-    <div class="tri"></div>
-    <div class="stars" id="stars" aria-hidden="true"></div>
-    <h1>Mi Venezuela<br>Trivia</h1>
-    <p class="sub">Preguntas, refranes y mucho sabor criollo. ¿Cuánto sabes de tu país?</p>
-    <button class="play" id="play">Jugar</button>
-    <span class="chip" id="best"></span>
-  </div>
-
-  <button class="btn" id="profileOpen" style="margin-top:16px;text-align:center">👤 Mi perfil <small id="profileMini">Crea tu apodo de jugador</small></button>
+  <div class="dash-head"><div><div class="eyebrow">JUEGO · CULTURA · SABOR CRIOLLO</div><h1>🇻🇪 MI VENEZUELA</h1></div><div class="live-pill">● JUEGO</div></div>
+  <div class="hero"><span class="fl" style="top:14px;left:14px">🫓</span><span class="fl" style="top:20px;right:16px">🦜</span><span class="fl" style="bottom:94px;left:12px">🌴</span><span class="fl" style="bottom:94px;right:14px">🎶</span><div class="tri"></div><div class="stars" id="stars"></div><h1>¡Qué molleja,<br>vamos a jugar!</h1><p class="sub">Demuestra cuánto sabes y completa tu colección criolla.</p><button class="play" id="play">¡JUGAR AHORA!</button><span class="chip" id="best"></span></div>
+  <div class="player-card"><div class="player-avatar" id="homeAvatar">😎</div><div class="player-info"><strong id="homeName">Jugador</strong><span id="homeLevel">Nivel 1 · Recién llegado</span><div class="xp-track"><i id="homeXp"></i></div></div><button class="mini-action" id="profileOpen">Perfil ↗</button><div class="player-metrics"><div><strong id="homePoints">0</strong><span>PUNTOS</span></div><div><strong id="homeCards">0/50</strong><span>CARTAS</span></div></div></div>
+  <div class="menu-grid"><button class="menu-tile" id="profileTile"><span>👤</span><strong>Mi perfil</strong></button><button class="menu-tile" id="statsOpen"><span>📊</span><strong>Estadísticas</strong></button><div class="menu-tile soon"><span>🏆</span><strong>Ranking</strong><small>Próximamente</small></div><div class="menu-tile soon"><span>🃏</span><strong>Mis cartas</strong><small>Próximamente</small></div><div class="menu-tile soon"><span>🎁</span><strong>Mis sobres</strong><small>Próximamente</small></div><div class="menu-tile soon"><span>⚔️</span><strong>Retar amigos</strong><small>Próximamente</small></div></div>
 </section>
 
 <section id="profile" class="hide">
@@ -140,6 +137,13 @@ h1{font-size:clamp(34px,10vw,46px)}
   <button class="btn" id="profileBack">Volver al juego</button>
 </section>
 
+<section id="stats" class="hide">
+  <div class="section-head"><button class="back-btn" id="statsBack">←</button><div><div class="eyebrow">TU PROGRESO</div><h2>Estadísticas</h2></div></div>
+  <div class="stats-grid"><div class="stat-card"><strong id="stGames">0</strong><span>PARTIDAS</span></div><div class="stat-card"><strong id="stPoints">0</strong><span>PUNTOS TOTALES</span></div><div class="stat-card"><strong id="stCorrect">0</strong><span>ACIERTOS</span></div><div class="stat-card"><strong id="stRate">0%</strong><span>PRECISIÓN</span></div></div>
+  <div class="q"><div class="section-head"><h2>🏆 Tu mejor partida</h2><strong id="stBest">0</strong></div><p class="sub" style="margin:6px 0 0;text-align:left">Sigue jugando para superar tu propio récord.</p></div>
+  <div class="q"><h2 style="font-size:22px;margin-bottom:12px">🕹️ Últimas partidas</h2><div id="historyList" class="history-list"></div></div>
+  <button class="btn main" id="statsPlay">¡Jugar ahora!</button><button class="btn" id="statsHome">Volver al inicio</button>
+</section>
 <section id="game" class="hide">
   <div class="top"><span id="prog"></span><span id="score"></span></div>
   <div class="bar"><i id="fill"></i></div>
@@ -276,7 +280,7 @@ var REF=[
 var $=function(i){return document.getElementById(i)};
 var L=["A","B","C","D"],S={};
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
-function show(id){["home","profile","game","end"].forEach(function(s){var e=$(s);e.classList.toggle("hide",s!==id);e.classList.remove("screen-in")});if(id!=="game"){var n=$(id);void n.offsetWidth;n.classList.add("screen-in")}}
+function show(id){["home","profile","stats","game","end"].forEach(function(s){var e=$(s);e.classList.toggle("hide",s!==id);e.classList.remove("screen-in")});if(id!=="game"){var n=$(id);void n.offsetWidth;n.classList.add("screen-in")}}
 function getBest(m){try{return parseInt(localStorage.getItem("mvt-"+m))||0}catch(e){return 0}}
 function setBest(m,v){try{localStorage.setItem("mvt-"+m,v)}catch(e){}}
 var AVATARS=["😎","🦜","🫓","⚽","🎧","🐊","🦁","🐸","🔥","🧢","🌴","🚀"];
@@ -286,7 +290,11 @@ function readStats(){try{return JSON.parse(localStorage.getItem("mvt-stats")||'{
 function saveProfileData(){var name=$("nickname").value.trim();if(!name){$("nickname").focus();$("nickname").placeholder="Escribe un apodo primero";return}try{localStorage.setItem("mvt-profile",JSON.stringify({name:name,avatar:profileAvatar}))}catch(e){}renderProfile();home()}
 function renderProfile(){var p=readProfile(),st=readStats();$("profileMini").textContent=p?p.avatar+" "+p.name:"Crea tu apodo de jugador";$("avatarPreview").textContent=p?p.avatar:profileAvatar;$("profileHeading").textContent=p?p.name:"¡Arma tu perfil!";$("nickname").value=p?p.name:"";profileAvatar=p?p.avatar:"😎";Array.prototype.forEach.call($("avatarChoices").children,function(b){b.classList.toggle("selected",b.dataset.avatar===profileAvatar)});$("pPoints").textContent=st.points;$("pGames").textContent=st.games;$("pBest").textContent=getBest("all");var level=Math.floor(st.points/1000)+1;$("pLevel").textContent=level+(level===1?" · Recién llegado":level<5?" · Conocido del barrio":" · Leyenda del barrio")}
 function openProfile(){renderProfile();show("profile")}
-function home(){clearInterval(S.t);var a=getBest("all");$("best").textContent=a?"Tu mejor puntaje: "+a:"Aún no tienes récord. ¡Crea el primero!";renderProfile();show("home")}
+function readHistory(){try{return JSON.parse(localStorage.getItem("mvt-history")||"[]")}catch(e){return []}}
+function renderHome(){var p=readProfile(),st=readStats(),level=Math.floor(st.points/1000)+1;$("homeAvatar").textContent=p?p.avatar:"😎";$("homeName").textContent=p?p.name:"Jugador";$("homeLevel").textContent="Nivel "+level+" · "+(level===1?"Recién llegado":level<5?"Conocido del barrio":"Leyenda del barrio");$("homePoints").textContent=st.points.toLocaleString("es-VE");$("homeXp").style.width=(st.points%1000/10)+"%"}
+function renderStats(){var st=readStats(),h=readHistory(),rate=st.games?Math.round(st.correct/(st.games*10)*100):0;$("stGames").textContent=st.games;$("stPoints").textContent=st.points.toLocaleString("es-VE");$("stCorrect").textContent=st.correct;$("stRate").textContent=rate+"%";$("stBest").textContent=getBest("all");var box=$("historyList");box.textContent="";if(!h.length){var p=document.createElement("p");p.className="sub";p.textContent="Todavía no hay partidas guardadas. ¡Vamos a inaugurar el historial!";box.appendChild(p);return}h.slice(0,8).forEach(function(x){var row=document.createElement("div");row.className="history-row";var a=document.createElement("span"),b=document.createElement("strong");a.textContent=x.date;b.textContent=x.score+" pts · "+x.correct+"/10";row.append(a,b);box.appendChild(row)})}
+function openStats(){renderStats();show("stats")}
+function home(){clearInterval(S.t);var a=getBest("all");$("best").textContent=a?"Tu mejor puntaje: "+a:"¡Tu primera partida te espera!";renderProfile();renderHome();show("home")}
 function start(){var t=shuffle(TRIVIA).slice(0,7).map(function(x){return x.concat("q")}),r=shuffle(REF).slice(0,3).map(function(x){return x.concat("r")});S={list:shuffle(t.concat(r)),i:0,score:0,ok:0,locked:false};show("game");ask()}
 function ask(){
   var q=S.list[S.i];S.locked=false;S.left=20;
@@ -313,7 +321,7 @@ function pick(btn,t){
 }
 function finish(){
   var n=S.list.length,prev=getBest("all");if(S.score>prev)setBest("all",S.score);
-  var st=readStats();st.games++;st.points+=S.score;st.correct+=S.ok;try{localStorage.setItem("mvt-stats",JSON.stringify(st))}catch(e){}
+  var st=readStats();st.games++;st.points+=S.score;st.correct+=S.ok;try{localStorage.setItem("mvt-stats",JSON.stringify(st));var hist=readHistory();hist.unshift({score:S.score,correct:S.ok,date:new Date().toLocaleDateString("es-VE")});localStorage.setItem("mvt-history",JSON.stringify(hist.slice(0,30)))}catch(e){}
   var fin=$("final"),c=0;fin.textContent="0/"+n;clearInterval(S.c);S.c=setInterval(function(){if(c>=S.ok){clearInterval(S.c);return}c++;fin.textContent=c+"/"+n},220);
   var r=S.ok/n,m=r===1?"¡Perfecto! Eres un verdadero venezolano de pura cepa.":r>=0.7?"¡Chévere! Conoces muy bien tu país.":r>=0.4?"Nada mal. Con otra partida lo mejoras.":"Toca repasar, pero tú puedes.";
   $("endmsg").textContent=m+" "+S.score+" puntos"+(S.score>prev?" (nuevo récord).":".");
@@ -321,6 +329,11 @@ function finish(){
 }
 $("play").onclick=start;
 $("profileOpen").onclick=openProfile;
+$("profileTile").onclick=openProfile;
+$("statsOpen").onclick=openStats;
+$("statsBack").onclick=home;
+$("statsHome").onclick=home;
+$("statsPlay").onclick=start;
 $("profileBack").onclick=home;
 $("saveProfile").onclick=saveProfileData;
 AVATARS.forEach(function(a){var b=document.createElement("button");b.type="button";b.textContent=a;b.dataset.avatar=a;b.setAttribute("aria-label","Avatar "+a);b.onclick=function(){profileAvatar=a;$("avatarPreview").textContent=a;Array.prototype.forEach.call($("avatarChoices").children,function(x){x.classList.toggle("selected",x===b)})};$("avatarChoices").appendChild(b)});
