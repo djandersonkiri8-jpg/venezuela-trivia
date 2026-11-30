@@ -117,6 +117,48 @@ h1{font-size:clamp(34px,10vw,46px)}
 @media(max-width:360px){.compact-hero{padding:10px 11px}.banner-top>span{font-size:17px}.compact-hero .stars{font-size:11px;letter-spacing:1px}.banner-main{gap:6px}.compact-hero h1{font-size:21px}.compact-hero .sub{font-size:10px}.compact-hero .play{min-width:98px;max-width:108px;font-size:13px;padding:10px 7px}}
 @media(orientation:landscape) and (max-height:500px){.compact-hero{padding:8px 14px}.banner-top{margin-bottom:2px}.compact-hero .chip{margin-top:5px}}
 
+
+/* Inicio en una sola pantalla para móviles */
+@media (max-width: 520px) {
+  main{padding:9px 11px max(10px,env(safe-area-inset-bottom))}
+  .dash-head{margin:0 2px 8px;gap:5px}
+  .dash-head h1{font-size:clamp(22px,6.5vw,29px);margin:1px 0}
+  .eyebrow{font-size:9px;letter-spacing:1px}
+  .live-pill{padding:5px 8px;font-size:10px}
+  .compact-hero{padding:9px 11px 8px;border-radius:16px}
+  .banner-top{margin-bottom:3px}
+  .banner-top>span{font-size:17px}
+  .compact-hero .stars{font-size:11px}
+  .compact-hero h1{font-size:clamp(20px,5.8vw,26px);margin:2px 0 3px}
+  .compact-hero .sub{font-size:10px;line-height:1.18}
+  .compact-hero .play{min-width:96px;max-width:112px;min-height:42px;padding:9px 7px;font-size:13px}
+  .compact-hero .chip{margin-top:5px;padding:3px 8px;font-size:9px}
+  .player-card{grid-template-columns:42px minmax(0,1fr) auto;gap:7px;padding:8px;margin:10px 0;border-radius:15px}
+  .player-avatar{width:40px;height:40px;border-radius:12px;font-size:23px}
+  .player-info{gap:1px}
+  .player-info strong{font-size:14px}
+  .player-info span{font-size:10px}
+  .xp-track{height:5px;margin-top:2px}
+  .mini-action{padding:7px 8px;font-size:10px}
+  .player-metrics{padding-top:5px}
+  .player-metrics strong{font-size:16px}
+  .player-metrics span{font-size:9px}
+  .menu-grid{gap:7px;margin-top:8px}
+  .menu-tile{min-height:66px;border-radius:13px;gap:2px;border-width:1.5px}
+  .menu-tile>span{font-size:21px}
+  .menu-tile strong{font-size:12px}
+  .menu-tile small{font-size:9px}
+}
+@media (max-width: 520px) and (max-height: 740px) {
+  main{padding-top:6px}
+  .dash-head{margin-bottom:6px}
+  .compact-hero{padding:7px 10px 6px}
+  .player-card{margin:7px 0;padding:7px}
+  .menu-grid{gap:6px;margin-top:6px}
+  .menu-tile{min-height:58px}
+  .menu-tile>span{font-size:19px}
+}
+
 </style>
 </head>
 <body>
