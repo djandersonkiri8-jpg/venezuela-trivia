@@ -159,6 +159,17 @@ h1{font-size:clamp(34px,10vw,46px)}
   .menu-tile>span{font-size:19px}
 }
 
+
+/* Banner de identidad al pie del inicio */
+.home-footer-banner{display:flex;align-items:center;gap:10px;margin:12px 0 2px;padding:10px 13px;border-radius:15px;overflow:hidden;background:linear-gradient(105deg,#10265f,#1f3f9e 65%,#294db2);border:1px solid rgba(255,199,44,.8);color:#fff;box-shadow:0 3px 0 #07163f}
+.footer-flag{font-size:25px;flex:none}
+.home-footer-banner div{display:flex;flex:1;min-width:0;flex-direction:column;gap:1px}
+.home-footer-banner strong{font-family:"Lilita One",sans-serif;font-size:17px;color:var(--yellow);line-height:1.1}
+.home-footer-banner small{font-size:10px;line-height:1.2;color:#e4eaff}
+.footer-icons{font-size:17px;white-space:nowrap}
+@media(max-width:520px){.home-footer-banner{margin-top:8px;padding:7px 10px;gap:8px;border-radius:12px}.footer-flag{font-size:21px}.home-footer-banner strong{font-size:15px}.home-footer-banner small{font-size:9px}.footer-icons{font-size:14px}}
+@media(max-width:520px) and (max-height:740px){.home-footer-banner{margin-top:6px;padding:6px 9px}.footer-flag{font-size:18px}.home-footer-banner strong{font-size:14px}.home-footer-banner small{font-size:8px}}
+
 </style>
 </head>
 <body>
@@ -173,6 +184,7 @@ h1{font-size:clamp(34px,10vw,46px)}
   </div>
   <div class="player-card"><div class="player-avatar" id="homeAvatar">😎</div><div class="player-info"><strong id="homeName">Jugador</strong><span id="homeLevel">Nivel 1 · Recién llegado</span><div class="xp-track"><i id="homeXp"></i></div></div><button class="mini-action" id="profileOpen">Perfil ↗</button><div class="player-metrics"><div><strong id="homePoints">0</strong><span>PUNTOS</span></div><div><strong id="homeCards">0/50</strong><span>CARTAS</span></div></div></div>
   <div class="menu-grid"><button class="menu-tile" id="profileTile"><span>👤</span><strong>Mi perfil</strong></button><button class="menu-tile" id="statsOpen"><span>📊</span><strong>Estadísticas</strong></button><div class="menu-tile soon"><span>🏆</span><strong>Ranking</strong><small>Próximamente</small></div><div class="menu-tile soon"><span>🃏</span><strong>Mis cartas</strong><small>Próximamente</small></div><div class="menu-tile soon"><span>🎁</span><strong>Mis sobres</strong><small>Próximamente</small></div><div class="menu-tile soon"><span>⚔️</span><strong>Retar amigos</strong><small>Próximamente</small></div></div>
+  <div class="home-footer-banner"><span class="footer-flag">🇻🇪</span><div><strong>¡De aquí somos!</strong><small>Una vuelta por nuestra cultura, a lo venezolano.</small></div><span class="footer-icons">🫓 🦜 🎶</span></div>
 </section>
 
 <section id="profile" class="hide">
