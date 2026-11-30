@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mi Venezuela Trivia</title>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EAF0FF;--card:#fff;--ink:#0A2463;--soft:#4a5a8a;--blue:#1F3F9E;--yellow:#FFC72C;--red:#D7263D;--ok:#1E9E5A;--line:#c9d4f5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A2463;--card:#12337F;--ink:#fff;--soft:#b9c6f0;--line:#2b4aa0}}
+:root[data-theme="dark"]{--bg:#0A2463;--card:#12337F;--ink:#fff;--soft:#b9c6f0;--line:#2b4aa0}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-weight:600;font-size:17px}
+.flag{height:10px;background:linear-gradient(var(--yellow) 0 33%,#1F3F9E 33% 66%,var(--red) 66%)}
+main{max-width:520px;margin:0 auto;padding:20px 16px 32px}
+h1,h2{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;margin:0}
+.stars{text-align:center;color:var(--yellow);font-size:26px;letter-spacing:6px;line-height:1}
+.stars span{display:inline-block}
+h1{font-size:46px;text-align:center;line-height:1.05;margin:14px 0 6px}
+.sub{text-align:center;color:var(--soft);margin:0 0 26px}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:16px 18px;font:inherit;font-weight:800;font-size:18px;cursor:pointer;margin-bottom:12px;text-align:left;color:var(--ink);background:var(--card);border:2px solid var(--line)}
+.btn:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.btn small{display:block;font-weight:600;color:var(--soft);font-size:14px;margin-top:2px}
+.main{background:var(--yellow);color:#0A2463;border-color:#e0a800}
+.main small{color:#3b3a10}
+.red{background:var(--red);color:#fff;border-color:#b01c30}.red small{color:#ffd9de}
+.best{text-align:center;color:var(--soft);margin-top:18px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:800}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;width:100%;background:var(--yellow);transition:width .1s linear}
+.q{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px;margin-bottom:16px}
+.q h2{font-size:25px;line-height:1.2}
+.tag{color:var(--soft);font-size:14px;margin-bottom:6px}
+.opt{display:flex;gap:12px;align-items:center}
+.opt b{flex:none;width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-family:"Lilita One",sans-serif;font-weight:400;font-size:19px}
+.opt.good{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{background:var(--red);border-color:var(--red);color:#fff}
+.opt.good b,.opt.bad b{background:#fff;color:var(--ink)}
+.fb{min-height:26px;font-weight:800;margin:4px 0 12px;text-align:center}
+.big{font-family:"Lilita One",sans-serif;font-size:72px;text-align:center;color:var(--yellow);line-height:1;margin:16px 0 4px}
+.msg{text-align:center;font-size:21px;margin:0 0 22px}
+.hide{display:none}
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:30px 20px 26px;color:#fff;text-align:center;background:radial-gradient(circle at 50% 0,#2a52c4 0,#1F3F9E 38%,#0A2463 100%);border:3px solid var(--yellow);box-shadow:0 8px 0 #07163f}
+.hero h1{color:var(--yellow);text-shadow:0 4px 0 var(--red);margin:12px 0 8px}
+.hero .sub{color:#dfe7ff;margin:0 0 26px}
+.tri{height:8px;border-radius:6px;margin:0 auto 18px;width:120px;background:linear-gradient(90deg,var(--yellow) 33%,#4a74e8 33% 66%,var(--red) 66%)}
+.fl{position:absolute;font-size:30px}
+.play{width:100%;border:0;border-radius:999px;padding:18px;font-family:"Lilita One",sans-serif;font-size:30px;background:var(--yellow);color:#0A2463;box-shadow:0 6px 0 #c98f00;cursor:pointer}
+.play:active{transform:translateY(4px);box-shadow:0 2px 0 #c98f00}
+.play:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.chip{display:inline-block;margin-top:20px;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.14);font-weight:800;font-size:15px}
+#score{display:inline-block}
+.opt{transition:background .25s,border-color .25s,color .25s}
+@media (prefers-reduced-motion:no-preference){
+.stars span{animation:pop .5s both}@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.fl{animation:fl 3.2s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-8px) rotate(6deg)}}
+.play{animation:beat 1.8s ease-in-out infinite}@keyframes beat{50%{transform:scale(1.04)}}
+.screen-in{animation:sIn .4s ease-out both}@keyframes sIn{from{opacity:0;transform:translateY(14px)}}
+.q.in{animation:qIn .4s cubic-bezier(.2,.8,.2,1) both}@keyframes qIn{from{opacity:0;transform:translateX(28px) scale(.97)}}
+.opt.in{animation:oIn .35s ease-out both;animation-delay:calc(var(--i)*70ms + 120ms)}@keyframes oIn{from{opacity:0;transform:translateY(16px)}}
+.opt.good{animation:okA .5s ease}@keyframes okA{40%{transform:scale(1.04)}}
+.opt.bad{animation:noA .4s ease}@keyframes noA{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-5px)}}
+.fb.show{animation:fbIn .3s ease-out}@keyframes fbIn{from{opacity:0;transform:scale(.8)}}
+#next.in{animation:nIn .3s ease-out}@keyframes nIn{from{opacity:0;transform:translateY(10px)}}
+.pulse{animation:sp .35s ease}@keyframes sp{50%{transform:scale(1.25);color:var(--yellow)}}
+.big{animation:bigIn .6s cubic-bezier(.2,1.4,.4,1) both}@keyframes bigIn{from{transform:scale(.3);opacity:0}}
+}
+</style>
+</head>
+<body>
+<div class="flag"></div>
+<main>
+<section id="home">
+  <div class="hero">
+    <span class="fl" style="top:14px;left:14px" aria-hidden="true">🫓</span>
+    <span class="fl" style="top:20px;right:16px;animation-delay:-1s" aria-hidden="true">🦜</span>
+    <span class="fl" style="bottom:96px;left:12px;animation-delay:-2s" aria-hidden="true">🌴</span>
+    <span class="fl" style="bottom:96px;right:14px;animation-delay:-.5s" aria-hidden="true">🎶</span>
+    <div class="tri"></div>
+    <div class="stars" id="stars" aria-hidden="true"></div>
+    <h1>Mi Venezuela<br>Trivia</h1>
+    <p class="sub">Preguntas, refranes y mucho sabor criollo. ¿Cuánto sabes de tu país?</p>
+    <button class="play" id="play">Jugar</button>
+    <span class="chip" id="best"></span>
+  </div>
+</section>
+
+<section id="game" class="hide">
+  <div class="top"><span id="prog"></span><span id="score"></span></div>
+  <div class="bar"><i id="fill"></i></div>
+  <div class="q"><div class="tag" id="tag"></div><h2 id="qtext"></h2></div>
+  <div id="opts"></div>
+  <div class="fb" id="fb" aria-live="polite"></div>
+  <button class="btn main hide" id="next">Siguiente</button>
+</section>
+
+<section id="end" class="hide">
+  <h2 style="text-align:center;font-size:30px;margin-top:20px">Resultado</h2>
+  <div class="big" id="final"></div>
+  <p class="msg" id="endmsg"></p>
+  <button class="btn main" id="again">Jugar otra vez</button>
+  <button class="btn" id="goHome">Volver al inicio</button>
+</section>
+</main>
+
+<script>
+var TRIVIA=[
+["¿En qué año se declaró la independencia de Venezuela?","1811",["1810","1821","1830"]],
+["¿Cuál es la cascada más alta del mundo, ubicada en Venezuela?","Salto Ángel",["Cataratas del Niágara","Cataratas Victoria","Iguazú"]],
+["¿En qué ciudad nació Simón Bolívar?","Caracas",["Bogotá","Cumaná","Valencia"]],
+["¿Qué plato navideño se envuelve en hojas de plátano y se rellena de guiso?","La hallaca",["La cachapa","El pabellón","La empanada"]],
+["¿Qué lleva el pabellón criollo?","Carne mechada, caraotas, arroz y tajadas",["Pollo, yuca y ensalada","Pescado, arroz y papa","Cerdo, lentejas y pan"]],
+["¿Cuál es el ave nacional de Venezuela?","El turpial",["El cóndor","La guacamaya","El colibrí"]],
+["¿Cuántas estrellas tiene la bandera actual de Venezuela?","8",["7","9","10"]],
+["¿Cuál es el río más importante de Venezuela?","El Orinoco",["El Amazonas","El Magdalena","El Paraná"]],
+["¿En qué año fue la Batalla de Carabobo?","1821",["1811","1819","1830"]],
+["¿Cuál es el pico más alto de Venezuela?","Pico Bolívar",["Pico Humboldt","Pico Naiguatá","Roraima"]],
+["¿Cuál es el instrumento musical nacional de Venezuela?","El cuatro",["La guitarra","El arpa","Las maracas"]],
+["¿Cuál es el deporte más popular en Venezuela?","El béisbol",["El hockey","El rugby","El golf"]],
+["¿Qué lago, el más grande de Sudamérica, está en Venezuela?","Lago de Maracaibo",["Lago Titicaca","Lago de Valencia","Lago Gurí"]],
+["¿Cómo se llama la moneda de Venezuela?","Bolívar",["Peso","Sol","Colón"]],
+["¿Qué lleva por dentro un tequeño?","Queso blanco",["Carne molida","Jamón","Pollo"]],
+["¿Qué archipiélago venezolano es famoso por sus playas de aguas cristalinas?","Los Roques",["Galápagos","Los Cayos","Margarita Sur"]],
+["¿Cuál es el estado más grande de Venezuela?","Bolívar",["Zulia","Apure","Falcón"]],
+["¿Quién escribió la novela Doña Bárbara?","Rómulo Gallegos",["Andrés Eloy Blanco","Arturo Uslar Pietri","Miguel Otero Silva"]],
+["¿Cómo se llaman las montañas de cima plana de la Gran Sabana?","Tepuyes",["Mesetas","Cordilleras","Morros"]],
+["¿Cuál es la capital de Venezuela?","Caracas",["Maracaibo","Valencia","Barquisimeto"]]
+];
+var REF=[
+["Camarón que se duerme, se lo lleva la…","corriente",["marea","ola","pesca"]],
+["Más vale pájaro en mano que cien…","volando",["cantando","en el nido","en el monte"]],
+["Al que madruga, Dios lo…","ayuda",["premia","despierta","bendice"]],
+["En boca cerrada no entran…","moscas",["palabras","secretos","mosquitos"]],
+["Perro que ladra, no…","muerde",["corre","come","duerme"]],
+["Más vale tarde que…","nunca",["mal","poco","siempre"]],
+["El que a buen árbol se arrima, buena sombra lo…","cobija",["abraza","cuida","salva"]],
+["Del dicho al hecho hay mucho…","trecho",["techo","pecho","hecho"]]
+];
+var $=function(i){return document.getElementById(i)};
+var L=["A","B","C","D"],S={};
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function show(id){["home","game","end"].forEach(function(s){var e=$(s);e.classList.toggle("hide",s!==id);e.classList.remove("screen-in")});if(id!=="game"){var n=$(id);void n.offsetWidth;n.classList.add("screen-in")}}
+function getBest(m){try{return parseInt(localStorage.getItem("mvt-"+m))||0}catch(e){return 0}}
+function setBest(m,v){try{localStorage.setItem("mvt-"+m,v)}catch(e){}}
+function home(){clearInterval(S.t);var a=getBest("all");$("best").textContent=a?"Tu mejor puntaje: "+a:"Aún no tienes récord. ¡Crea el primero!";show("home")}
+function start(){var t=shuffle(TRIVIA).slice(0,7).map(function(x){return x.concat("q")}),r=shuffle(REF).slice(0,3).map(function(x){return x.concat("r")});S={list:shuffle(t.concat(r)),i:0,score:0,ok:0,locked:false};show("game");ask()}
+function ask(){
+  var q=S.list[S.i];S.locked=false;S.left=20;
+  $("prog").textContent="Pregunta "+(S.i+1)+" de "+S.list.length;
+  $("score").textContent=S.score+" puntos";
+  $("tag").textContent=q[3]==="q"?"Elige la respuesta correcta":"Completa el refrán";
+  $("qtext").textContent=q[0];$("fb").textContent="";$("fb").classList.remove("show");$("next").classList.add("hide");var qc=document.querySelector(".q");qc.classList.remove("in");void qc.offsetWidth;qc.classList.add("in");
+  var box=$("opts");box.textContent="";
+  shuffle([q[1]].concat(q[2])).forEach(function(t,k){
+    var b=document.createElement("button");b.className="btn opt in";b.style.setProperty("--i",k);b.dataset.t=t;
+    var l=document.createElement("b");l.textContent=L[k];var s=document.createElement("span");s.textContent=t;
+    b.appendChild(l);b.appendChild(s);b.onclick=function(){pick(b,t)};box.appendChild(b)});
+  clearInterval(S.t);$("fill").style.width="100%";
+  S.t=setInterval(function(){S.left-=0.1;$("fill").style.width=Math.max(0,S.left/20*100)+"%";if(S.left<=0){pick(null,null)}},100);
+}
+function pick(btn,t){
+  if(S.locked)return;S.locked=true;clearInterval(S.t);
+  var q=S.list[S.i],right=t===q[1];
+  Array.prototype.forEach.call($("opts").children,function(o){o.disabled=true;if(o.dataset.t===q[1])o.classList.add("good")});
+  if(right){var pts=100+Math.round(S.left*5);S.score+=pts;S.ok++;$("fb").textContent="¡Correcto! +"+pts}
+  else{if(btn)btn.classList.add("bad");$("fb").textContent=t===null?"Se acabó el tiempo":"Casi. La respuesta era: "+q[1]}
+  $("score").textContent=S.score+" puntos";
+  $("next").textContent=S.i+1<S.list.length?"Siguiente":"Ver resultado";$("next").classList.remove("hide");$("next").classList.remove("in");void $("next").offsetWidth;$("next").classList.add("in");$("fb").classList.add("show");var sc=$("score");sc.classList.remove("pulse");void sc.offsetWidth;if(right)sc.classList.add("pulse");
+}
+function finish(){
+  var n=S.list.length,prev=getBest("all");if(S.score>prev)setBest("all",S.score);
+  var fin=$("final"),c=0;fin.textContent="0/"+n;clearInterval(S.c);S.c=setInterval(function(){if(c>=S.ok){clearInterval(S.c);return}c++;fin.textContent=c+"/"+n},220);
+  var r=S.ok/n,m=r===1?"¡Perfecto! Eres un verdadero venezolano de pura cepa.":r>=0.7?"¡Chévere! Conoces muy bien tu país.":r>=0.4?"Nada mal. Con otra partida lo mejoras.":"Toca repasar, pero tú puedes.";
+  $("endmsg").textContent=m+" "+S.score+" puntos"+(S.score>prev?" (nuevo récord).":".");
+  show("end");
+}
+$("play").onclick=start;
+$("next").onclick=function(){S.i++;S.i<S.list.length?ask():finish()};
+$("again").onclick=start;
+$("goHome").onclick=home;
+for(var i=0;i<8;i++){var s=document.createElement("span");s.textContent="★";s.style.marginTop=Math.abs(3.5-i)*Math.abs(3.5-i)*1.2+"px";s.style.animationDelay=(i*0.07)+"s";$("stars").appendChild(s)}
+home();
+</script>
+</body>
+</html>
