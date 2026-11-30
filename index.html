@@ -170,6 +170,38 @@ h1{font-size:clamp(34px,10vw,46px)}
 @media(max-width:520px){.home-footer-banner{margin-top:9px;padding:8px 11px;gap:9px;border-radius:13px}.footer-flag{font-size:22px}.home-footer-banner strong{font-size:16px}.home-footer-banner small{font-size:10px}.footer-icons{font-size:15px}}
 @media(max-width:520px) and (max-height:740px){.home-footer-banner{margin-top:7px;padding:7px 10px}.footer-flag{font-size:19px}.home-footer-banner strong{font-size:15px}.home-footer-banner small{font-size:9px}}
 
+
+/* Álbum de cartas ilustradas */
+.collection-summary{background:linear-gradient(110deg,#10265f,#294db2);border:2px solid var(--yellow);border-radius:17px;padding:13px 15px;color:#fff;display:flex;align-items:center;gap:14px;margin:8px 0 12px;box-shadow:0 4px 0 #07163f}
+.collection-summary>div:first-child{display:flex;flex-direction:column;gap:2px;min-width:105px}
+.collection-summary strong{font-family:"Lilita One",sans-serif;font-size:25px;color:var(--yellow)}
+.collection-summary span{font-size:9px;letter-spacing:1px}
+.collection-progress{height:9px;flex:1;background:rgba(255,255,255,.2);border-radius:20px;overflow:hidden}
+.collection-progress i{display:block;height:100%;width:0;background:var(--yellow);border-radius:20px;transition:width .35s}
+.rarity-legend{display:flex;flex-wrap:wrap;gap:8px 13px;margin:0 2px 12px;font-size:10px;font-weight:900}
+.legend-common{color:#8491a8}.legend-rare{color:#2789d8}.legend-epic{color:#a05bd2}.legend-legendary{color:#d49a00}
+.album-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.collect-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:5px;min-width:0;min-height:178px;padding:9px 8px 10px;border:2px solid #aebbd4;border-radius:16px;background:linear-gradient(155deg,#fff,#eaf0ff);color:#10265f;box-shadow:0 4px 0 rgba(7,22,63,.18);overflow:hidden;text-align:center}
+.collect-card:before{content:"";position:absolute;width:125px;height:125px;border:1px solid rgba(255,255,255,.65);border-radius:50%;top:25px;left:50%;transform:translateX(-50%);pointer-events:none}
+.collect-rarity{position:relative;z-index:1;font-size:8px;font-weight:1000;letter-spacing:1px;align-self:stretch;text-align:left}
+.collect-art{position:relative;z-index:1;display:grid;place-items:center;width:100%;height:90px;border-radius:12px;background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.8),rgba(255,255,255,.05) 70%),linear-gradient(135deg,#cce5ff,#88b8ed);font-size:53px;text-shadow:0 3px 0 rgba(0,0,0,.08);filter:drop-shadow(0 4px 2px rgba(0,0,0,.12))}
+.collect-card strong{position:relative;z-index:1;font-family:"Lilita One",sans-serif;font-size:15px;line-height:1.05}
+.collect-card small{position:relative;z-index:1;font-size:9px;font-weight:900;opacity:.72}
+.rarity-comun{border-color:#aebbd4}.rarity-comun .collect-rarity{color:#75839a}
+.rarity-rara{border-color:#2789d8;background:linear-gradient(155deg,#f5fbff,#d8edff)}.rarity-rara .collect-rarity{color:#1474bf}.rarity-rara .collect-art{background:radial-gradient(circle at 50% 35%,#fff,#b8e1ff 70%),linear-gradient(135deg,#a9d8ff,#4d9de0)}
+.rarity-epica{border-color:#a05bd2;background:linear-gradient(155deg,#fff9ff,#f0dcff)}.rarity-epica .collect-rarity{color:#8b3ebf}.rarity-epica .collect-art{background:radial-gradient(circle at 50% 35%,#fff,#e4c4ff 70%),linear-gradient(135deg,#d6a7fa,#9660d5)}
+.rarity-legendaria{border-color:#d49a00;background:linear-gradient(155deg,#fffdf2,#ffedaa);box-shadow:0 4px 0 rgba(148,99,0,.24)}.rarity-legendaria .collect-rarity{color:#a66e00}.rarity-legendaria .collect-art{background:radial-gradient(circle at 50% 35%,#fff,#ffe27a 70%),linear-gradient(135deg,#ffe99a,#e8ad27)}
+.large-card{max-width:230px;width:100%;min-height:250px;margin:12px auto;padding:12px}
+.large-card .collect-art{height:145px;font-size:82px}
+.large-card strong{font-size:21px}
+.large-card .collect-rarity{font-size:10px}
+.card-detail{margin:14px 0 20px;padding:14px;border:2px solid var(--line);border-radius:18px;background:var(--card);text-align:center}
+.card-detail>p{font-size:13px;line-height:1.5;color:var(--soft);margin:8px 4px}
+.detail-close{border:0;border-radius:10px;background:var(--blue);color:white;padding:9px 12px;font:inherit;font-size:12px;font-weight:900}
+.reward-panel{margin:8px 0 16px;padding:14px;border:2px solid var(--yellow);border-radius:18px;background:linear-gradient(145deg,#10265f,#294db2);color:white;text-align:center;box-shadow:0 5px 0 #07163f}
+.reward-title{font-family:"Lilita One",sans-serif;color:var(--yellow);font-size:21px}
+.reward-panel>p{font-size:12px;margin:8px 0 0;color:#e4eaff}
+@media(max-width:520px){.album-grid{gap:8px}.collect-card{min-height:162px;padding:8px 6px}.collect-art{height:78px;font-size:46px}.collect-card strong{font-size:14px}.large-card{max-width:210px;min-height:235px}.large-card .collect-art{height:135px;font-size:76px}.rarity-legend{gap:7px 10px;font-size:9px}}
 </style>
 </head>
 <body>
@@ -183,7 +215,7 @@ h1{font-size:clamp(34px,10vw,46px)}
     <span class="chip" id="best"></span>
   </div>
   <div class="player-card"><div class="player-avatar" id="homeAvatar">😎</div><div class="player-info"><strong id="homeName">Jugador</strong><span id="homeLevel">Nivel 1 · Recién llegado</span><div class="xp-track"><i id="homeXp"></i></div></div><button class="mini-action" id="profileOpen">Perfil ↗</button><div class="player-metrics"><div><strong id="homePoints">0</strong><span>PUNTOS</span></div><div><strong id="homeCards">0/50</strong><span>CARTAS</span></div></div></div>
-  <div class="menu-grid"><button class="menu-tile" id="profileTile"><span>👤</span><strong>Mi perfil</strong></button><button class="menu-tile" id="statsOpen"><span>📊</span><strong>Estadísticas</strong></button><div class="menu-tile soon"><span>🏆</span><strong>Ranking</strong><small>Próximamente</small></div><div class="menu-tile soon"><span>🃏</span><strong>Mis cartas</strong><small>Próximamente</small></div><div class="menu-tile soon"><span>🎁</span><strong>Mis sobres</strong><small>Próximamente</small></div><div class="menu-tile soon"><span>⚔️</span><strong>Retar amigos</strong><small>Próximamente</small></div></div>
+  <div class="menu-grid"><button class="menu-tile" id="profileTile"><span>👤</span><strong>Mi perfil</strong></button><button class="menu-tile" id="statsOpen"><span>📊</span><strong>Estadísticas</strong></button><div class="menu-tile soon"><span>🏆</span><strong>Ranking</strong><small>Próximamente</small></div><button class="menu-tile" id="cardsOpen" type="button"><span>🃏</span><strong>Mis cartas</strong><small id="homeCardCount">0/50 coleccionadas</small></button><div class="menu-tile soon"><span>🎁</span><strong>Mis sobres</strong><small>Próximamente</small></div><div class="menu-tile soon"><span>⚔️</span><strong>Retar amigos</strong><small>Próximamente</small></div></div>
   <div class="home-footer-banner"><span class="footer-flag">🇻🇪</span><div><strong>¡De aquí somos!</strong><small>Una vuelta por nuestra cultura, a lo venezolano.</small></div><span class="footer-icons">🫓 🦜 🎶</span></div>
 </section>
 
@@ -204,7 +236,7 @@ h1{font-size:clamp(34px,10vw,46px)}
     <div class="top"><span>🪙 Puntos acumulados</span><strong id="pPoints">0</strong></div>
     <div class="top"><span>🎮 Partidas jugadas</span><strong id="pGames">0</strong></div>
     <div class="top"><span>🏆 Mejor puntaje</span><strong id="pBest">0</strong></div>
-    <div class="top"><span>🎴 Cartas coleccionadas</span><strong>0</strong></div>
+    <div class="top"><span>🎴 Cartas coleccionadas</span><strong id="pCards">0</strong></div>
     <p class="sub" style="margin:14px 0 0;font-size:13px">Por ahora este perfil se guarda en este dispositivo y navegador.</p>
   </div>
   <button class="btn main" id="saveProfile">Guardar perfil</button>
@@ -217,6 +249,12 @@ h1{font-size:clamp(34px,10vw,46px)}
   <div class="q"><div class="section-head"><h2>🏆 Tu mejor partida</h2><strong id="stBest">0</strong></div><p class="sub" style="margin:6px 0 0;text-align:left">Sigue jugando para superar tu propio récord.</p></div>
   <div class="q"><h2 style="font-size:22px;margin-bottom:12px">🕹️ Últimas partidas</h2><div id="historyList" class="history-list"></div></div>
   <button class="btn main" id="statsPlay">¡Jugar ahora!</button><button class="btn" id="statsHome">Volver al inicio</button>
+</section>
+<section id="cards" class="hide">
+<div class="section-head"><button class="back-btn" id="cardsBack">←</button><div><div class="eyebrow">TU ÁLBUM CRIOLLO</div><h2>Mis cartas</h2></div></div>
+<div class="collection-summary"><div><strong id="collectionCount">0/50</strong><span>CARTAS DESCUBIERTAS</span></div><div class="collection-progress"><i id="collectionProgress"></i></div></div>
+<div class="rarity-legend"><span class="legend-common">● Común</span><span class="legend-rare">● Rara</span><span class="legend-epic">● Épica</span><span class="legend-legendary">● Legendaria</span></div>
+<div id="cardGrid" class="album-grid"></div><div id="cardDetail" class="card-detail hide"></div>
 </section>
 <section id="game" class="hide">
   <div class="top"><span id="prog"></span><span id="score"></span></div>
@@ -231,12 +269,47 @@ h1{font-size:clamp(34px,10vw,46px)}
   <h2 style="text-align:center;font-size:30px;margin-top:20px">Resultado</h2>
   <div class="big" id="final"></div>
   <p class="msg" id="endmsg"></p>
+  <div id="cardReward" class="reward-panel hide"></div>
   <button class="btn main" id="again">Jugar otra vez</button>
   <button class="btn" id="goHome">Volver al inicio</button>
 </section>
 </main>
 
 <script>
+
+var CARDS=[["arepa-reina","Reina pepiada","Sabores","comun","🥑","Arepa de pollo y aguacate, cremosa y querida en todo el país."],["hallaca","La hallaca","Sabores","rara","🫔","La protagonista de diciembre: guiso y masa envueltos en hojas de plátano."],["pabellon","Pabellón criollo","Sabores","comun","🍛","Carne mechada, caraotas, arroz y tajadas: un clásico venezolano."],["cachapa","Cachapa con queso","Sabores","comun","🌽","Maíz tierno a la plancha con queso de mano."],["tequeno","Tequeños","Sabores","comun","🧀","Palitos de masa rellenos de queso, infaltables en las fiestas."],["patacon","Patacón zuliano","Sabores","rara","🍌","Plátano verde crujiente convertido en una montaña de sabor."],["empanada","Empanada de cazón","Sabores","rara","🥟","Masa de maíz doradita con relleno de cazón."],["asado-negro","Asado negro","Sabores","epica","🥩","Carne cocinada lentamente en una salsa oscura y profunda."],["golfeado","Golfeado","Sabores","comun","🍥","Pan dulce enrollado con papelón y queso."],["chicha","Chicha criolla","Sabores","comun","🥤","Bebida espesa de arroz, fría y con canela."],["salto-angel","Salto Ángel","Lugares","legendaria","🏞️","La caída de agua más alta del mundo, en Canaima."],["tepuy","Los tepuyes","Lugares","epica","⛰️","Montañas de cimas planas que dominan la Gran Sabana."],["los-roques","Los Roques","Lugares","rara","🏝️","Archipiélago caribeño de aguas turquesas y arena clara."],["medanos","Médanos de Coro","Lugares","rara","🏜️","Dunas doradas que cambian de forma con el viento."],["catatumbo","Relámpago del Catatumbo","Lugares","epica","⚡","Espectáculo natural de relámpagos sobre el lago de Maracaibo."],["orinoco","Río Orinoco","Lugares","comun","🌊","Uno de los grandes ríos de Sudamérica."],["colonia-tovar","Colonia Tovar","Lugares","comun","🏡","Pueblo de montaña en Aragua, con arquitectura singular."],["morrocoy","Parque Morrocoy","Lugares","rara","🐚","Cayos, manglares y aguas claras en Falcón."],["turpial","Turpial","Fauna","rara","🐦","Ave nacional, de plumaje amarillo, negro y naranja."],["chiguire","Chigüire","Fauna","comun","🦫","El roedor más grande del mundo, muy ligado a los llanos."],["tonina","Tonina del Orinoco","Fauna","epica","🐬","Delfín de agua dulce de las cuencas del Orinoco y Amazonas."],["oso-frontino","Oso frontino","Fauna","epica","🐻","El único oso de Sudamérica, habitante de los Andes."],["guacamaya","Guacamaya","Fauna","comun","🦜","Ave de colores intensos de los bosques tropicales."],["jaguar","Jaguar","Fauna","legendaria","🐆","Gran felino americano y símbolo de fuerza."],["araguato","Mono araguato","Fauna","comun","🐒","Su potente llamado se escucha a gran distancia."],["tortuga-arrau","Tortuga arrau","Fauna","rara","🐢","Tortuga de río emblemática y protegida."],["joropo","Joropo","Música","rara","💃","Ritmo y baile llanero con arpa, cuatro y maracas."],["cuatro","El cuatro venezolano","Música","comun","🎸","Instrumento de cuatro cuerdas, protagonista de nuestra música."],["arpa","Arpa llanera","Música","epica","🪕","Sus cuerdas dan vida al sonido recio de los llanos."],["gaita","Gaita zuliana","Música","rara","🥁","Sonido navideño del Zulia con furro, tambora y charrasca."],["maracas","Maracas","Música","comun","🪇","Instrumento de percusión presente en la música tradicional."],["calipso","Calipso de El Callao","Música","rara","🎺","Ritmo festivo ligado al carnaval del estado Bolívar."],["alma-llanera","Alma llanera","Música","epica","🎼","Una de las piezas más reconocidas del repertorio venezolano."],["fiesta-llanera","Fiesta llanera","Música","comun","🪗","Coplas, zapateo y contrapunteo que encienden la fiesta."],["diablos-yare","Diablos de Yare","Tradiciones","epica","👹","Danza ritual de Corpus Christi, patrimonio cultural inmaterial."],["san-benito","San Benito","Tradiciones","rara","🎭","Celebración con tambores y devoción en comunidades andinas y zulianas."],["paradura","Paradura del Niño","Tradiciones","comun","🕯️","Tradición andina con cantos y encuentros familiares."],["carnaval-callao","Carnaval de El Callao","Tradiciones","legendaria","🎉","Desfile de colores, calipso y personajes tradicionales."],["cruz-mayo","Cruz de Mayo","Tradiciones","comun","✝️","Manifestación popular de cantos, flores y comunidad."],["navidad","Navidad venezolana","Tradiciones","rara","🎄","Hallacas, gaitas y reuniones que reúnen a la familia."],["san-juan","San Juan Bautista","Tradiciones","epica","🥁","Fiesta afrovenezolana de tambores y tradición costera."],["barlovento","Tambores de Barlovento","Tradiciones","rara","🪘","Ritmos afrovenezolanos llenos de memoria y celebración."],["bandera","Bandera tricolor","Símbolos","comun","🇻🇪","Amarillo, azul y rojo con ocho estrellas."],["mapa","Mapa de Venezuela","Símbolos","comun","🗺️","Un territorio diverso entre Andes, llanos, selvas y costas."],["bolivar","Simón Bolívar","Historia","epica","🧑‍✈️","El Libertador, figura central de la independencia."],["waraira","Waraira Repano","Lugares","rara","🌄","La montaña que acompaña a Caracas."],["orquidea","Flor de mayo","Naturaleza","comun","🌸","La orquídea Cattleya mossiae, flor nacional."],["araguaney","Araguaney","Naturaleza","rara","🌼","Árbol nacional que se viste de amarillo al florecer."],["canaima","Canaima","Lugares","epica","🌿","Parque nacional de tepuyes, selvas y saltos de agua."],["piedra-cocuy","Piedra del Cocuy","Lugares","rara","🪨","Monumento natural del sur venezolano, cerca de las fronteras con Colombia y Brasil."]];
+function readCards(){try{var a=JSON.parse(localStorage.getItem("mvt-cards")||"[]");return Array.isArray(a)?a:[]}catch(e){return []}}
+function rarityName(r){return {comun:"Común",rara:"Rara",epica:"Épica",legendaria:"Legendaria"}[r]||"Común"}
+function awardCard(){
+ var owned=readCards(),available=CARDS.filter(function(x){return owned.indexOf(x[0])===-1});
+ if(!available.length)return {complete:true};
+ var roll=Math.random()*100,rarity=roll<60?"comun":roll<85?"rara":roll<97?"epica":"legendaria";
+ var pool=available.filter(function(x){return x[3]===rarity});if(!pool.length)pool=available;
+ var card=pool[Math.floor(Math.random()*pool.length)];owned.push(card[0]);
+ try{localStorage.setItem("mvt-cards",JSON.stringify(owned))}catch(e){}
+ return {card:card};
+}
+function cardMarkup(card,locked,large){
+ var cls="collect-card rarity-"+card[3]+(large?" large-card":"");
+ return '<div class="'+cls+'"><span class="collect-rarity">'+(locked?"POR DESCUBRIR":rarityName(card[3]).toUpperCase())+'</span><span class="collect-art">'+(locked?"❔":card[4])+'</span><strong>'+(locked?"Carta misteriosa":card[1])+'</strong><small>'+(locked?"Juega para desbloquear":card[2])+'</small></div>';
+}
+function openCards(){renderCards();show("cards")}
+function renderCards(){
+ var owned=readCards(),grid=$("cardGrid");$("collectionCount").textContent=owned.length+"/50";$("collectionProgress").style.width=(owned.length/50*100)+"%";grid.textContent="";
+ CARDS.forEach(function(card){var unlocked=owned.indexOf(card[0])!==-1,wrap=document.createElement("div");wrap.innerHTML=cardMarkup(card,!unlocked,false);var el=wrap.firstChild;if(unlocked){el.setAttribute("role","button");el.tabIndex=0;el.onclick=function(){showCardDetail(card[0])}}else{el.style.opacity=".6"}grid.appendChild(el)});
+ $("cardDetail").classList.add("hide");$("cardDetail").textContent="";
+}
+function showCardDetail(id){
+ var card=CARDS.filter(function(x){return x[0]===id})[0],box=$("cardDetail");if(!card)return;
+ box.innerHTML='<button type="button" class="detail-close" id="detailClose">← Volver al álbum</button>'+cardMarkup(card,false,true)+'<p>'+card[5]+'</p>';
+ box.classList.remove("hide");$("detailClose").onclick=function(){box.classList.add("hide")};box.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function showCardReward(result){
+ var box=$("cardReward");box.classList.remove("hide");
+ if(result.card){box.innerHTML='<div class="reward-title">🎉 ¡Nueva carta desbloqueada!</div>'+cardMarkup(result.card,false,true)+'<p>¡Sigue jugando para completar tu álbum!</p>'}
+ else{box.innerHTML='<div class="reward-title">🏆 ¡Colección completa!</div><p>Ya conseguiste las 50 cartas. ¡Eres una leyenda criolla!</p>'}
+}
+
 var TRIVIA=[
 ["¿Cuál es la capital de Venezuela?","Caracas",["Maracaibo","Valencia","Barquisimeto"],"Venezuela"],
 ["¿En qué año se declaró la independencia de Venezuela?","1811",["1810","1821","1830"],"Venezuela"],
@@ -354,7 +427,7 @@ var REF=[
 var $=function(i){return document.getElementById(i)};
 var L=["A","B","C","D"],S={};
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
-function show(id){["home","profile","stats","game","end"].forEach(function(s){var e=$(s);e.classList.toggle("hide",s!==id);e.classList.remove("screen-in")});if(id!=="game"){var n=$(id);void n.offsetWidth;n.classList.add("screen-in")}}
+function show(id){["home","profile","stats","cards","game","end"].forEach(function(s){var e=$(s);e.classList.toggle("hide",s!==id);e.classList.remove("screen-in")});if(id!=="game"){var n=$(id);void n.offsetWidth;n.classList.add("screen-in")}}
 function getBest(m){try{return parseInt(localStorage.getItem("mvt-"+m))||0}catch(e){return 0}}
 function setBest(m,v){try{localStorage.setItem("mvt-"+m,v)}catch(e){}}
 var AVATARS=["😎","🦜","🫓","⚽","🎧","🐊","🦁","🐸","🔥","🧢","🌴","🚀"];
@@ -362,13 +435,13 @@ var profileAvatar="😎";
 function readProfile(){try{return JSON.parse(localStorage.getItem("mvt-profile")||"null")}catch(e){return null}}
 function readStats(){try{return JSON.parse(localStorage.getItem("mvt-stats")||'{"games":0,"points":0,"correct":0}') }catch(e){return {games:0,points:0,correct:0}}}
 function saveProfileData(){var name=$("nickname").value.trim();if(!name){$("nickname").focus();$("nickname").placeholder="Escribe un apodo primero";return}try{localStorage.setItem("mvt-profile",JSON.stringify({name:name,avatar:profileAvatar}))}catch(e){}renderProfile();home()}
-function renderProfile(){var p=readProfile(),st=readStats();$("profileMini").textContent=p?p.avatar+" "+p.name:"Crea tu apodo de jugador";$("avatarPreview").textContent=p?p.avatar:profileAvatar;$("profileHeading").textContent=p?p.name:"¡Arma tu perfil!";$("nickname").value=p?p.name:"";profileAvatar=p?p.avatar:"😎";Array.prototype.forEach.call($("avatarChoices").children,function(b){b.classList.toggle("selected",b.dataset.avatar===profileAvatar)});$("pPoints").textContent=st.points;$("pGames").textContent=st.games;$("pBest").textContent=getBest("all");var level=Math.floor(st.points/1000)+1;$("pLevel").textContent=level+(level===1?" · Recién llegado":level<5?" · Conocido del barrio":" · Leyenda del barrio")}
+function renderProfile(){var p=readProfile(),st=readStats();$("pCards").textContent=readCards().length;$("profileMini").textContent=p?p.avatar+" "+p.name:"Crea tu apodo de jugador";$("avatarPreview").textContent=p?p.avatar:profileAvatar;$("profileHeading").textContent=p?p.name:"¡Arma tu perfil!";$("nickname").value=p?p.name:"";profileAvatar=p?p.avatar:"😎";Array.prototype.forEach.call($("avatarChoices").children,function(b){b.classList.toggle("selected",b.dataset.avatar===profileAvatar)});$("pPoints").textContent=st.points;$("pGames").textContent=st.games;$("pBest").textContent=getBest("all");var level=Math.floor(st.points/1000)+1;$("pLevel").textContent=level+(level===1?" · Recién llegado":level<5?" · Conocido del barrio":" · Leyenda del barrio")}
 function openProfile(){renderProfile();show("profile")}
 function readHistory(){try{return JSON.parse(localStorage.getItem("mvt-history")||"[]")}catch(e){return []}}
-function renderHome(){var p=readProfile(),st=readStats(),level=Math.floor(st.points/1000)+1;$("homeAvatar").textContent=p?p.avatar:"😎";$("homeName").textContent=p?p.name:"Jugador";$("homeLevel").textContent="Nivel "+level+" · "+(level===1?"Recién llegado":level<5?"Conocido del barrio":"Leyenda del barrio");$("homePoints").textContent=st.points.toLocaleString("es-VE");$("homeXp").style.width=(st.points%1000/10)+"%"}
+function renderHome(){var p=readProfile(),st=readStats(),level=Math.floor(st.points/1000)+1;$("homeCards").textContent=readCards().length+"/50";$("homeCardCount").textContent=readCards().length+"/50 coleccionadas";$("homeAvatar").textContent=p?p.avatar:"😎";$("homeName").textContent=p?p.name:"Jugador";$("homeLevel").textContent="Nivel "+level+" · "+(level===1?"Recién llegado":level<5?"Conocido del barrio":"Leyenda del barrio");$("homePoints").textContent=st.points.toLocaleString("es-VE");$("homeXp").style.width=(st.points%1000/10)+"%"}
 function renderStats(){var st=readStats(),h=readHistory(),rate=st.games?Math.round(st.correct/(st.games*10)*100):0;$("stGames").textContent=st.games;$("stPoints").textContent=st.points.toLocaleString("es-VE");$("stCorrect").textContent=st.correct;$("stRate").textContent=rate+"%";$("stBest").textContent=getBest("all");var box=$("historyList");box.textContent="";if(!h.length){var p=document.createElement("p");p.className="sub";p.textContent="Todavía no hay partidas guardadas. ¡Vamos a inaugurar el historial!";box.appendChild(p);return}h.slice(0,8).forEach(function(x){var row=document.createElement("div");row.className="history-row";var a=document.createElement("span"),b=document.createElement("strong");a.textContent=x.date;b.textContent=x.score+" pts · "+x.correct+"/10";row.append(a,b);box.appendChild(row)})}
 function openStats(){renderStats();show("stats")}
-function home(){clearInterval(S.t);var a=getBest("all");$("best").textContent=a?"Tu mejor puntaje: "+a:"¡Tu primera partida te espera!";renderProfile();renderHome();show("home")}
+function home(){clearInterval(S.t);$("cardDetail").classList.add("hide");var a=getBest("all");$("best").textContent=a?"Tu mejor puntaje: "+a:"¡Tu primera partida te espera!";renderProfile();renderHome();show("home")}
 function start(){var t=shuffle(TRIVIA).slice(0,7).map(function(x){return x.concat("q")}),r=shuffle(REF).slice(0,3).map(function(x){return x.concat("r")});S={list:shuffle(t.concat(r)),i:0,score:0,ok:0,locked:false};show("game");ask()}
 function ask(){
   var q=S.list[S.i];S.locked=false;S.left=20;
@@ -396,6 +469,7 @@ function pick(btn,t){
 function finish(){
   var n=S.list.length,prev=getBest("all");if(S.score>prev)setBest("all",S.score);
   var st=readStats();st.games++;st.points+=S.score;st.correct+=S.ok;try{localStorage.setItem("mvt-stats",JSON.stringify(st));var hist=readHistory();hist.unshift({score:S.score,correct:S.ok,date:new Date().toLocaleDateString("es-VE")});localStorage.setItem("mvt-history",JSON.stringify(hist.slice(0,30)))}catch(e){}
+  var reward=awardCard();showCardReward(reward);
   var fin=$("final"),c=0;fin.textContent="0/"+n;clearInterval(S.c);S.c=setInterval(function(){if(c>=S.ok){clearInterval(S.c);return}c++;fin.textContent=c+"/"+n},220);
   var r=S.ok/n,m=r===1?"¡Perfecto! Eres un verdadero venezolano de pura cepa.":r>=0.7?"¡Chévere! Conoces muy bien tu país.":r>=0.4?"Nada mal. Con otra partida lo mejoras.":"Toca repasar, pero tú puedes.";
   $("endmsg").textContent=m+" "+S.score+" puntos"+(S.score>prev?" (nuevo récord).":".");
@@ -405,6 +479,8 @@ $("play").onclick=start;
 $("profileOpen").onclick=openProfile;
 $("profileTile").onclick=openProfile;
 $("statsOpen").onclick=openStats;
+$("cardsOpen").onclick=openCards;
+$("cardsBack").onclick=home;
 $("statsBack").onclick=home;
 $("statsHome").onclick=home;
 $("statsPlay").onclick=start;
