@@ -101,6 +101,22 @@ h1{font-size:clamp(34px,10vw,46px)}
 .menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.menu-tile{min-height:104px;border:2px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font:inherit;cursor:pointer}.menu-tile>span{font-size:27px}.menu-tile strong{font-size:14px}.menu-tile small{font-size:10px;color:var(--soft)}.menu-tile:active{transform:scale(.98)}.menu-tile.soon{opacity:.62;cursor:default}
 .section-head{display:flex;align-items:center;gap:12px;margin:14px 0 18px}.section-head h2{font-size:30px}.back-btn{width:42px;height:42px;border:0;border-radius:13px;background:var(--blue);color:#fff;font-size:23px}.stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}.stat-card{background:var(--card);border:2px solid var(--line);border-radius:17px;padding:16px;display:flex;flex-direction:column;gap:4px}.stat-card strong{font-family:"Lilita One",sans-serif;font-size:32px;color:var(--blue)}.stat-card span{font-size:10px;letter-spacing:1px;color:var(--soft)}.history-list{display:flex;flex-direction:column;gap:9px}.history-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.history-row span{color:var(--soft)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .stat-card strong{color:var(--yellow)}}
+
+/* Banner compacto: libera espacio para el menú en Android */
+.compact-hero{padding:12px 14px 11px;border-radius:20px;box-shadow:0 4px 0 #07163f;text-align:left}
+.banner-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+.banner-top>span{font-size:20px;letter-spacing:1px;white-space:nowrap}
+.compact-hero .stars{font-size:13px;letter-spacing:2px;white-space:nowrap}
+.compact-hero .stars span{margin:0!important}
+.banner-main{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}
+.banner-copy{min-width:0}
+.compact-hero h1{font-size:clamp(22px,6.2vw,31px);line-height:1.03;text-align:left;margin:3px 0 5px;text-shadow:0 2px 0 var(--red)}
+.compact-hero .sub{font-size:11px;line-height:1.25;text-align:left;margin:0;color:#dfe7ff}
+.compact-hero .play{width:auto;min-width:112px;max-width:132px;padding:12px 10px;font-size:15px;line-height:1.1;min-height:48px;white-space:normal;box-shadow:0 3px 0 #c98f00}
+.compact-hero .chip{display:inline-block;margin:9px 0 0;padding:4px 10px;font-size:10px;line-height:1.2}
+@media(max-width:360px){.compact-hero{padding:10px 11px}.banner-top>span{font-size:17px}.compact-hero .stars{font-size:11px;letter-spacing:1px}.banner-main{gap:6px}.compact-hero h1{font-size:21px}.compact-hero .sub{font-size:10px}.compact-hero .play{min-width:98px;max-width:108px;font-size:13px;padding:10px 7px}}
+@media(orientation:landscape) and (max-height:500px){.compact-hero{padding:8px 14px}.banner-top{margin-bottom:2px}.compact-hero .chip{margin-top:5px}}
+
 </style>
 </head>
 <body>
@@ -108,7 +124,11 @@ h1{font-size:clamp(34px,10vw,46px)}
 <main>
 <section id="home">
   <div class="dash-head"><div><div class="eyebrow">JUEGO · CULTURA · SABOR CRIOLLO</div><h1>🇻🇪 MI VENEZUELA</h1></div><div class="live-pill">● JUEGO</div></div>
-  <div class="hero"><span class="fl" style="top:14px;left:14px">🫓</span><span class="fl" style="top:20px;right:16px">🦜</span><span class="fl" style="bottom:94px;left:12px">🌴</span><span class="fl" style="bottom:94px;right:14px">🎶</span><div class="tri"></div><div class="stars" id="stars"></div><h1>¡Qué molleja,<br>vamos a jugar!</h1><p class="sub">Demuestra cuánto sabes y completa tu colección criolla.</p><button class="play" id="play">¡JUGAR AHORA!</button><span class="chip" id="best"></span></div>
+  <div class="hero compact-hero">
+    <div class="banner-top"><span>🫓 🦜 🌴 🎶</span><div class="stars" id="stars" aria-hidden="true"></div></div>
+    <div class="banner-main"><div class="banner-copy"><h1>¡Qué molleja,<br>vamos a jugar!</h1><p class="sub">Demuestra cuánto sabes y completa tu colección criolla.</p></div><button class="play" id="play">¡JUGAR AHORA!</button></div>
+    <span class="chip" id="best"></span>
+  </div>
   <div class="player-card"><div class="player-avatar" id="homeAvatar">😎</div><div class="player-info"><strong id="homeName">Jugador</strong><span id="homeLevel">Nivel 1 · Recién llegado</span><div class="xp-track"><i id="homeXp"></i></div></div><button class="mini-action" id="profileOpen">Perfil ↗</button><div class="player-metrics"><div><strong id="homePoints">0</strong><span>PUNTOS</span></div><div><strong id="homeCards">0/50</strong><span>CARTAS</span></div></div></div>
   <div class="menu-grid"><button class="menu-tile" id="profileTile"><span>👤</span><strong>Mi perfil</strong></button><button class="menu-tile" id="statsOpen"><span>📊</span><strong>Estadísticas</strong></button><div class="menu-tile soon"><span>🏆</span><strong>Ranking</strong><small>Próximamente</small></div><div class="menu-tile soon"><span>🃏</span><strong>Mis cartas</strong><small>Próximamente</small></div><div class="menu-tile soon"><span>🎁</span><strong>Mis sobres</strong><small>Próximamente</small></div><div class="menu-tile soon"><span>⚔️</span><strong>Retar amigos</strong><small>Próximamente</small></div></div>
 </section>
